@@ -138,21 +138,19 @@ a.vl{color:var(--dark);font-weight:600;text-decoration:none}a.vl:hover{text-deco
     <input id="linkbox" type="url" placeholder="Paste the Google Sheet link">
     <button id="loadlink" class="btn" type="button">Connect</button>
   </div>
-  <p class="msg" id="cmsg">Share the sheet as <b>Anyone with the link &middot; Viewer</b>. These tabs are read:
-    <code>Tenders</code>, <code>PPT Tables</code>, <code>Actions</code>, <code>Norms</code>, <code>Notices</code>, <code>Scoring</code> and <code>Form Responses 1</code>. An old <code>Data</code> tab is still read if present.</p>
+  <p class="msg" id="cmsg">Share the sheet as <b>Anyone with the link &middot; Viewer</b>. It reads the weekly entry workbook through its hidden <code>Feed</code> tab
+    (or, failing that, flat tabs <code>Tenders</code>, <code>Data</code>, <code>Actions</code>, <code>Notices</code>, <code>Scoring</code>).</p>
 </div></details>
 
 <details class="cx" id="howto"><summary>How to update the data</summary><div class="cb">
   <div class="rowf">
     <button class="btn alt" data-dl="tenders" type="button">Download Tenders.csv</button>
-    <button class="btn alt" data-dl="ppt tables" type="button">Download PPT Tables.csv</button>
     <button class="btn alt" data-dl="data" type="button">Download Data.csv</button>
     <button class="btn alt" data-dl="actions" type="button">Download Actions.csv</button>
     <button class="btn alt" data-dl="notices" type="button">Download Notices.csv</button>
     <button class="btn alt" data-dl="scoring" type="button">Download Scoring.csv</button>
   </div>
-  <p><b>Weekly figures: copy the review deck into the <code>PPT Tables</code> tab.</b> Select a table in PowerPoint (header row included), paste it at the bottom of <code>PPT Tables</code> from column C1, and fill the four yellow columns: Week ending, City, Table and Package. The board reads each pasted table by its header row, so nothing has to be retyped or reshaped. The READ ME tab lists which Table to pick for each slide.</p>
-  <p><b>The MCs can also fill the Google Form</b>; form figures are merged with the pasted tables.</p>
+  <p><b>The MCs fill a Google Form. You do not enter weekly figures at all.</b></p>
   <div class="steps">
     <p class="step">Upload the data workbook to Drive and open it as a Google Sheet.</p>
     <p class="step">Build the form from the build sheet, and point its responses at that same spreadsheet. It creates a tab called <code>Form Responses 1</code>.</p>
@@ -160,7 +158,7 @@ a.vl{color:var(--dark);font-weight:600;text-decoration:none}a.vl:hover{text-deco
     <p class="step">Send each MC its own pre-filled form link, so the city is already set and cannot be picked wrongly.</p>
     <p class="step">That is it. Submissions land in the sheet and this board reshapes them on load &mdash; no script to run, nothing to copy across.</p>
   </div>
-  <p>You keep only three tabs by hand: <code>Tenders</code> (one row per package), <code>Norms</code> (the required figure for each parameter, which is why the form asks the MC only for the actual) and <code>Actions</code>. The old <code>Data</code> tab has been folded into <code>PPT Tables</code>.</p>
+  <p>You keep only three tabs by hand: <code>Tenders</code> (one row per package), <code>Norms</code> (the required figure for each parameter, which is why the form asks the MC only for the actual) and <code>Actions</code>. The <code>Data</code> tab is historical seed &mdash; leave it alone.</p>
   <div class="tw" style="margin-top:8px"><table class="dt"><thead><tr><th>Form section</th><th>Filled</th><th>Becomes</th></tr></thead><tbody>
     <tr><td>Daily sweeping</td><td>Daily, per package</td><td>Km achieved against target, and the sweeping dial</td></tr>
     <tr><td>ISWM weekly status</td><td>Weekly, per package</td><td>Door-to-door coverage and fleet &amp; manpower</td></tr>
@@ -177,1348 +175,517 @@ a.vl{color:var(--dark);font-weight:600;text-decoration:none}a.vl:hover{text-deco
 <div id="pages"></div>
 
 <div class="foot">
-  Seeded with the weekly reviews from 2 September to 15 October 2026 (the 30 September deck repeated 24 September and is not loaded). Connect a sheet to run live.<br>
+  Seeded from the position as on 9 September 2026, with 2 September kept for comparison. Connect a sheet to run live.<br>
   Percentages are value as a share of target. Out vs in above 100% means backlog is reducing. Days with no target (Sunday, week off) are listed but not counted in km percentages.
 </div>
 </div>
 
 <script type="text/plain" id="seed-tenders">
-city,stream,package,concessionaire,status,value,l1_rate,loa,ie,prev_status,remarks,history
-Amritsar,ISWM,41 Wards,M/s 3R Management Ltd,Work in progress,49.25 Cr,1600.61 per MT + 40% assured UCC,06.10.2025,Pending,Work in progress,Floated 30.07.2025; 2 bids; work commenced 13.10.2025,02.09.2026: Work in progress
-Amritsar,ISWM,44 Wards — North,M/s Aayushi Hygiene and Care Pvt. Ltd.,Work in progress,48.75 Cr,1625 per MT + 40% assured UCC,,,Work in progress,3 bids received,02.09.2026: Work in progress
-Amritsar,ISWM,Balance Area of Corporation,M/s Aayushi Hygiene and Care Pvt. Ltd.,Work in progress,39.31 Cr,2957 per MT,30.07.2026,Pending,Financial bid opened,Floated 25.06.2026; 2 bids; LoI 23.07.2026; work commenced 07.08.2026,02.09.2026: Financial bid opened; 09.09.2026: Work in progress
-Amritsar,Mech Sweeping Main Roads,Earlier Contract,M/s Richcon Engineering Company,Work in progress,9.52 Cr,528.81 per km,08.12.2025,,Work in progress,Work commenced 05.01.2026; SCN for termination issued; no machinery deployed since 03.10.2026,02.09.2026: Work in progress
-Amritsar,Mech Sweeping Main Roads,Alternate Days,M/s Lion Services Limited,LoA issued,25.51 Cr,2510 per km/day,30.07.2026,,LoA issued,Floated 10.03.2026; 5 bids; expected start moved 01.09 → 10.09 → 21.09.2026; no start date in the 15.10.2026 review,02.09.2026: LoA issued
-Amritsar,Mech Sweeping Internal Roads,Central & West,M/s Lion Services Limited,Work in progress,9.82 Cr,1796.42 per km/day,08.07.2026,,LoA issued,Floated 10.03.2026; 3 bids; work commenced 12.08.2026,02.09.2026: LoA issued; 09.09.2026: Work in progress
-Amritsar,Mech Sweeping Internal Roads,South & East,M/s Lion Services Limited,Work in progress,9.83 Cr,1795.24 per km/day,08.07.2026,,LoA issued,Floated 10.03.2026; 3 bids; work commenced 12.08.2026,02.09.2026: LoA issued; 09.09.2026: Work in progress
-Amritsar,Mech Sweeping Internal Roads,North,M/s Om Sai Associates,Work in progress,9.09 Cr,1352.50 per km/day,,,LoA pending,1 bid; LoI 29.07.2026; work commenced 21.09.2026; 1 of 2 sweeping machines deployed,02.09.2026: LoA pending; 17.09.2026: LoA issued; 24.09.2026: Work in progress
-Amritsar,Litter Picker,Litter Picker,—,Not floated,9.28 Cr,,,,Not floated,Tender yet to be floated,02.09.2026: Not floated
-Amritsar,Independent Engineer,Independent Engineer,—,Not floated,—,,,,Not floated,Tender yet to be floated,02.09.2026: Not floated
-Bathinda,ISWM,ISWM,M/s Jindal ITF,Work in progress,—,,,,Work in progress,D2D collection and transport by ULB; processing and disposal by JITF,02.09.2026: Work in progress
-Bathinda,Mech Sweeping Main Roads,Main Roads (164 km),—,Technical evaluation in progress,18.50 Cr,,,,Technical evaluation in progress,"Second call 10.07.2026; opened 12.08.2026; 4 bids; technical evaluation, clarification sought; ULB resolutions for financial assistance sent to Govt.",02.09.2026: Technical evaluation in progress
-Bathinda,Mech Sweeping Internal Roads,Internal Roads (630 km),M/s Pyara Singh and Sons,Work in progress,14.19 Cr,1360 per km,05.10.2026,,LoA issued,Floated 03.04.2026; 2 bids; finalised 23.07.2026; LoA / work order 05.10.2026; work commenced 05.10.2026,02.09.2026: Financial bid finalised; 09.09.2026: LoA issued; 09.10.2026: Work in progress
-Bathinda,Mech Sweeping Internal Roads,Works Contract (100 km),M/s Pyara Singh and Sons,Work in progress,1.99 Cr,1173 per km,11.02.2026,,Financial bid finalised,Second call 29.12.2025; 4 bids; work commenced 05.05.2026,02.09.2026: Financial bid finalised; 09.09.2026: Work in progress
-Bathinda,Litter Picker,Litter Picker (O&M only),—,Technical evaluation in progress,4.12 Cr,,,,Recalled,"Floated 24.07.2026; 2 bids; technical evaluation, clarification sought till 09.10.2026",02.09.2026: Recalled; 24.09.2026: Technical evaluation in progress
-Jalandhar,ISWM,ISWM Part 1,M/s BVG India Ltd.,Tender to be reissued,364.26 Cr,3840,,Pending,Tender dropped,LoI 09.06.2026 lapsed; tender dropped; to be reissued (15.10.2026 review),02.09.2026: Financial bid finalised; 09.09.2026: Tender dropped; 24.09.2026: Tender to be reissued
-Jalandhar,ISWM,ISWM Part 2,—,Tender to be reissued,242.84 Cr,3840,,,LoI issued,To be reissued (15.10.2026 review),02.09.2026: Financial bid finalised; 09.09.2026: LoI issued; 24.09.2026: Tender to be reissued
-Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),M/s Pyara Singh & Sons,Work in progress,—,1357 per km,20.04.2026,Pending,Work in progress,LoI 20.03.2026; work commenced 20.05.2026; third machine received 24.09.2026; target raised to 90 km/day from 05.10.2026,02.09.2026: Work in progress
-Jalandhar,Mech Sweeping Main Roads,Main Roads (130 km),—,Recalled,—,,,,Floated,First call: no bidder technically qualified; recalled 29.09.2026; technical bid opening 16.10.2026,24.09.2026: Technical evaluation in progress; 09.10.2026: Recalled
-Jalandhar,Mech Sweeping Internal Roads,"Internal Roads (1,818 km)",—,On hold,—,,,,Technical bid opened,Floated 19.08.2026; opened 10.09.2026; on hold (15.10.2026 review),02.09.2026: Technical bid opened; 17.09.2026: On hold
-Ludhiana,ISWM,ISWM,—,Cancelled,—,,,,Cancelled,Cancelled 15.07.2026; micro plan examined; vendor visit awaited to discuss contract terms and tipping fee,02.09.2026: Cancelled
-Ludhiana,Mech Sweeping Main Roads,Main Roads (697 km),M/s Lions Services (L1),"Negotiated, awaiting approval",88.07 Cr,2475 per km (negotiated from 2700),,,Financial bid opened,"L1 +9% at Rs 2,700/km (88.07 Cr); discussed in House meeting 12.10.2026, decision awaited; draft service agreement prepared","02.09.2026: Financial bid opened; 09.09.2026: Negotiated, awaiting approval"
-Ludhiana,Mech Sweeping Internal Roads,"Internal Roads (2,529 km)",—,Technical evaluation in progress,—,,,,Technical bid opened,"Two bids (Lions Services, International Mgt.); technical evaluation done, shortfall documents sought; sent to CE",02.09.2026: Technical bid opened; 15.10.2026: Technical evaluation in progress
-Ludhiana,Litter Picker,Litter Picker,M/s Pyara Singh and Sons,Approved in F&CC,412.57 Lakh,,,,Financial bid finalised,Rs 412.57 lakh; work order to be issued on release of PCAP funding,02.09.2026: Financial bid finalised; 09.09.2026: Approved in F&CC
-Mohali,ISWM,D2D Collection Patrolling and Transportation,M/s Suntan Life,Work in progress,—,2358,22.11.2025,,Work in progress,Work commenced 01.04.2026,02.09.2026: Work in progress
-Mohali,ISWM,Secondary Segregation and Processing,M/s Suntan Life,Work in progress,—,1012,08.12.2024,,Work in progress,Work commenced 15.01.2025,02.09.2026: Work in progress
-Mohali,ISWM,Extended Area of MC Limit,—,Tender floated,1530.51 Lakh,,,,In process (rate contract),"Tenders of Rs 21.65 Cr floated for secondary points (Block B, Block D, Samgauli, Balaiali, Balongi, Landran); opening 19.10.2026",02.09.2026: Estimate under process; 09.09.2026: In process (rate contract); 09.10.2026: Tender floated
-Mohali,Mech Sweeping Main Roads,Main Roads,M/s Global Waste Management Pvt. Ltd.,Work in progress,—,892.17,27.02.2024,,Work in progress,Work commenced 08.08.2024; internal roads swept manually,02.09.2026: Work in progress
-Mohali,Mech Sweeping Internal Roads,Main and Internal Roads (extended area),—,Tender floated,1855.50 Lakh,,,,Technical bid opening due,Tender floated; opening 06.11.2026,02.09.2026: Not recalled; 09.09.2026: Technical bid opening due; 17.09.2026: Technical evaluation in progress; 09.10.2026: Scope of work under preparation; 15.10.2026: Tender floated
-Patiala,ISWM,ISWM 60 Wards,M/s Suntan Life,Work in progress,—,2677 per MT (-2.2%),26.02.2026,,Work in progress,Work commenced 01.06.2026,02.09.2026: Work in progress
-Patiala,Mech Sweeping Main Roads,Main Roads (250 km),—,Technical evaluation in progress,—,,,,Technical evaluation in progress,Recalled 24.07.2026; opened 10.08.2026; award held pending blacklisting decision,02.09.2026: Technical evaluation in progress
-Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),M/s Aakansha Enterprises,Terminated,11.18 Cr,1181 per km (-5%),12.02.2026,,Termination under process,Contract terminated (09.10.2026 review); re-tender pending,02.09.2026: Termination under process; 09.10.2026: Terminated
+city,stream,package,concessionaire,status,value,l1_rate,loa,ie,prev_status,remarks
+Amritsar,ISWM,41 Wards,M/s 3R Management Ltd,Work in progress,49.25 Cr,1600.61 per MT + 40% assured UCC,06.10.2025,Pending,Work in progress,Floated 30.07.2025; 2 bids; work commenced 13.10.2025
+Amritsar,ISWM,44 Wards — North,M/s Aayushi Hygiene and Care Pvt. Ltd.,Work in progress,48.75 Cr,1625 per MT + 40% assured UCC,,,Work in progress,3 bids received
+Amritsar,ISWM,Balance Area of Corporation,M/s Aayushi Hygiene and Care Pvt. Ltd.,Work in progress,39.31 Cr,2957 per MT,30.07.2026,Pending,Financial bid opened,Floated 25.06.2026; 2 bids; LoI 23.07.2026; work commenced 07.08.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,M/s Richcon Engineering Company,Work in progress,9.52 Cr,528.81 per km,08.12.2025,,Work in progress,Work commenced 05.01.2026; SCN for termination issued
+Amritsar,Mech Sweeping Main Roads,Alternate Days,M/s Lion Services Limited,LoA issued,25.51 Cr,2510 per km/day,30.07.2026,,LoA issued,Floated 10.03.2026; 5 bids; expected start 10.09.2026
+Amritsar,Mech Sweeping Internal Roads,Central & West,M/s Lion Services Limited,Work in progress,9.82 Cr,1796.42 per km/day,08.07.2026,,LoA issued,Floated 10.03.2026; 3 bids; work commenced 12.08.2026
+Amritsar,Mech Sweeping Internal Roads,South & East,M/s Lion Services Limited,Work in progress,9.83 Cr,1795.24 per km/day,08.07.2026,,LoA issued,Floated 10.03.2026; 3 bids; work commenced 12.08.2026
+Amritsar,Mech Sweeping Internal Roads,North,M/s Om Sai Associates,LoA pending,9.09 Cr,1352.50 per km/day,,,LoA pending,1 bid; LoI 29.07.2026; expected start 10.09.2026
+Amritsar,Litter Picker,Litter Picker,—,Not floated,9.28 Cr,,,,Not floated,Tender yet to be floated
+Amritsar,Independent Engineer,Independent Engineer,—,Not floated,—,,,,Not floated,Tender yet to be floated
+Bathinda,ISWM,ISWM,M/s Jindal ITF,Work in progress,—,,,,Work in progress,D2D collection and transport by ULB; processing and disposal by JITF
+Bathinda,Mech Sweeping Main Roads,Main Roads (164 km),—,Technical evaluation in progress,18.50 Cr,,,,Technical evaluation in progress,Second call 10.07.2026; opened 12.08.2026; 4 bids; clarification sought on experience documents
+Bathinda,Mech Sweeping Internal Roads,Internal Roads (630 km),M/s Pyara Singh and Sons,LoA issued,14.19 Cr,1360 per km,31.08.2026,,Financial bid finalised,Floated 03.04.2026; 2 bids; finalised 23.07.2026; LoI issued
+Bathinda,Mech Sweeping Internal Roads,Works Contract (100 km),M/s Pyara Singh and Sons,Work in progress,1.99 Cr,1173 per km,11.02.2026,,Financial bid finalised,Second call 29.12.2025; 4 bids; work commenced 05.05.2026
+Bathinda,Litter Picker,Litter Picker (O&M only),—,Recalled,4.12 Cr,,,,Recalled,"Only one bid; recalled again, opening 14.09.2026"
+Jalandhar,ISWM,ISWM Part 1,M/s BVG India Ltd.,Tender dropped,364.26 Cr,3840,,Pending,Financial bid finalised,LoI 09.06.2026; work order was pending with F&CC; tender dropped
+Jalandhar,ISWM,ISWM Part 2,—,LoI issued,242.84 Cr,3840,,,Financial bid finalised,LoI 16.06.2026; confirm whether the drop also covers Part 2
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),M/s Pyara Singh & Sons,Work in progress,—,1357 per km,20.04.2026,Pending,Work in progress,LoI 20.03.2026; work commenced 20.05.2026
+Jalandhar,Mech Sweeping Internal Roads,"Internal Roads (1,818 km)",—,Technical bid opened,—,,,,Technical bid opened,Floated 19.08.2026; opened 10.09.2026; LoA by 15.09.2026 subject to valid bids and F&CC
+Ludhiana,ISWM,ISWM,—,Cancelled,—,,,,Cancelled,Cancelled 15.07.2026; ToR to F&CC 14/15.09.2026 and House 18.09.2026
+Ludhiana,Mech Sweeping Main Roads,Main Roads (697 km),M/s Lions Services (L1),"Negotiated, awaiting approval",88.07 Cr,2475 per km (negotiated from 2700),,,Financial bid opened,"After F&CC and House approval, subject to HC order"
+Ludhiana,Mech Sweeping Internal Roads,"Internal Roads (2,529 km)",—,Technical bid opened,—,,,,Technical bid opened,"Two bids; shortfall documents sought, expected by 12.09.2026"
+Ludhiana,Litter Picker,Litter Picker,M/s Pyara Singh and Sons,Approved in F&CC,412.57 Lakh,,,,Financial bid finalised,Work order to be issued by 12.09.2026
+Mohali,ISWM,D2D Collection Patrolling and Transportation,M/s Suntan Life,Work in progress,—,2358,22.11.2025,,Work in progress,Work commenced 01.04.2026
+Mohali,ISWM,Secondary Segregation and Processing,M/s Suntan Life,Work in progress,—,1012,08.12.2024,,Work in progress,Work commenced 15.01.2025
+Mohali,ISWM,Extended Area of MC Limit,—,In process (rate contract),1530.51 Lakh,,,,Estimate under process,In process as per the rate contract
+Mohali,Mech Sweeping Main Roads,Main Roads,M/s Global Waste Management Pvt. Ltd.,Work in progress,—,892.17,27.02.2024,,Work in progress,Work commenced 08.08.2024; internal roads swept manually
+Mohali,Mech Sweeping Internal Roads,Main and Internal Roads (extended area),—,Technical bid opening due,1855.50 Lakh,,,,Not recalled,Rate contract; technical bid opening 11.09.2026
+Patiala,ISWM,ISWM 60 Wards,M/s Suntan Life,Work in progress,—,2677 per MT (-2.2%),26.02.2026,,Work in progress,Work commenced 01.06.2026
+Patiala,Mech Sweeping Main Roads,Main Roads (250 km),—,Technical evaluation in progress,—,,,,Technical evaluation in progress,Recalled 24.07.2026; opened 10.08.2026; award held pending blacklisting decision
+Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),M/s Aakansha Enterprises,Termination under process,11.18 Cr,1181 per km (-5%),12.02.2026,,Termination under process,Notice 02.09.2026; hearing 10.09.2026; re-tender 16.09.2026
 </script>
 
 <script type="text/plain" id="seed-data">
 city,stream,package,section,metric,date,target,value,remarks,week
-</script>
-<script type="text/plain" id="seed-ppt">
-Week ending,City,Table,Package,C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12
-02.09.2026,Amritsar,Status,41 Wards,Parameter,Required,02.09.2026,Remarks
-02.09.2026,Amritsar,Status,41 Wards,B2B Collection (units),337289,85%,282366 units covered on scheduled shift
-02.09.2026,Amritsar,Status,41 Wards,Daily Wards Collection,85,82,QR monitoring covers 50-60 percent of field operations
-02.09.2026,Amritsar,Status,41 Wards,B2B Rehri,500,425,Additional requirement 75 rickshaws
-02.09.2026,Amritsar,Status,41 Wards,B2B Mini Tipper Vehicles,256,244,Additional requirement 12; capacity 750 units
-02.09.2026,Amritsar,Status,41 Wards,B2B Trolley,93,93
-02.09.2026,Amritsar,Status,41 Wards,Waste Collectors,1687,1575,Norm 1 per 200 generators
-02.09.2026,Amritsar,Status,41 Wards,Supervisors,177,162,Norm 1 per 10 workers
-02.09.2026,Amritsar,Status,41 Wards,Patrol Teams,16,10,Two 8-hour shifts required
-02.09.2026,Amritsar,Status,41 Wards,Rapid Action Teams,1,5,Deployed for emergency sanitation
-02.09.2026,Amritsar,Status,41 Wards,Daily Waste Collected (TPD),574,710,T1 300 plus-minus 20 percent; T2 274
-02.09.2026,Amritsar,Status,41 Wards,Garbage Vulnerable Points,,28,And 200 to 250 open spots; portal from 05.09.2026
-02.09.2026,Amritsar,Status,41 Wards,Secondary Garbage Points / RMCs,,4 operational,Ranjit Avenue operational
-02.09.2026,Amritsar,Status,44 Wards — North,Parameter,Required,02.09.2026,Remarks
-02.09.2026,Amritsar,Status,44 Wards — North,B2B Collection (units),73807,2700,Commercial 17672 and residential 56135
-02.09.2026,Amritsar,Status,44 Wards — North,Daily Wards Collection,17,3,Wards 3 6 and 7 complete
-02.09.2026,Amritsar,Status,44 Wards — North,B2B Rehri,50,5,100 percent by 07.09.2026
-02.09.2026,Amritsar,Status,44 Wards — North,B2B Mini Tipper Vehicles,70,16,14 by 07.09.2026 and 10 more by 10.09.2026
-02.09.2026,Amritsar,Status,44 Wards — North,B2B Trolley,18,4,100 percent by 15.09.2026
-02.09.2026,Amritsar,Status,44 Wards — North,Secondary Collection Vehicles,6,4,100 percent by 15.09.2026
-02.09.2026,Amritsar,Status,44 Wards — North,Waste Collectors,370,60,100 percent by 15.09.2026
-02.09.2026,Amritsar,Status,44 Wards — North,Supervisors,37,4,12 surveyors extra
-02.09.2026,Amritsar,Status,44 Wards — North,Patrol Teams,4,0,4 by 10.09.2026
-02.09.2026,Amritsar,Status,44 Wards — North,Rapid Action Teams,1,0,1 by 04.09.2026
-02.09.2026,Amritsar,Patrol Teams,,Date,27.08.2026,28.08.2026,29.08.2026,31.08.2026,01.09.2026,02.09.2026,Remarks
-02.09.2026,Amritsar,Patrol Teams,,Total Teams,10
-02.09.2026,Amritsar,Patrol Teams,,Working,10
-02.09.2026,Amritsar,Patrol Teams,,Teams on Strike,0
-02.09.2026,Amritsar,Patrol Teams,,Load Collected (kg),74105,76475,73650,77870,75050,77250,Week total 454400 kg
-02.09.2026,Amritsar,Secondary Points,,Date,02.09.2026,Remarks
-02.09.2026,Amritsar,Secondary Points,,Total,28,And 200 to 250 open spots
-02.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Date,Targeted (KMs),Achieved (KMs),Remarks
-02.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,27.08.2026,192,16,Sporadic operations; minimal supervision
-02.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,28.08.2026,192,18
-02.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,29.08.2026,192,17
-02.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,30.08.2026,192,19
-02.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,31.08.2026,192,16
-02.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Machines,As per RFP,Deployed,Pending / remarks
-02.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Road Sweeping Machine,4,2,2 pending
-02.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Water Tanker,4,2,2 pending
-02.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Tractor Trolley,4,4
-02.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Litter Picker,4,0,4 pending
-02.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Date,Targeted (KMs),Achieved (KMs),Remarks
-02.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,27.08.2026,175,0,Manpower issue
-02.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,28.08.2026,175,0,Manpower issue
-02.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,29.08.2026,175,115.45,Concessionaire directed to focus deployment
-02.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,30.08.2026,175,127.30
-02.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,31.08.2026,175,94.50
-02.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Machines,As per RFP,Deployed,Pending / remarks
-02.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Mechanical Sweeping Machine,4,4
-02.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Road Washer,4,2,Balance 2 by 15.09.2026
-02.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Tractor Trolley,8,6,2 by 07.09.2026
-02.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Litter Picker,12,12
-02.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Water Tanker,8,6,2 by 07.09.2026
-02.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Date,Targeted (KMs),Achieved (KMs),Remarks
-02.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),27.08.2026,60,61
-02.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),28.08.2026,60,0,Rakshabandhan — labour unavailable
-02.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),29.08.2026,60,58.50
-02.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),30.08.2026,60,63,Sunday but sweeping done
-02.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),31.08.2026,60,60
-02.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Machines,As per RFP,Deployed,Pending / remarks
-02.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Road Sweeping,2,2
-02.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Litter Picker,2,2
-02.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Tractor Trolley,4,4
-02.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Water Washer,2,2
-02.09.2026,Mohali,Status,D2D Collection,Parameter,Required,02.09.2026,Remarks
-02.09.2026,Mohali,Status,D2D Collection,B2B Collection (units),70000,95%,Waste generators mapping report pending
-02.09.2026,Mohali,Status,D2D Collection,Daily Wards Collection,50,50
-02.09.2026,Mohali,Status,D2D Collection,B2B Rehri,,466
-02.09.2026,Mohali,Status,D2D Collection,Supervisors,18,18,Deployed
-02.09.2026,Mohali,Status,D2D Collection,B2B Mini Tipper Vehicles,60,50,Required Con 35 and MC 25; deployed Con 27 and MC 23
-02.09.2026,Mohali,Secondary Points,,Date,27.08.2026,28.08.2026,29.08.2026,31.08.2026,01.09.2026,Remarks
-02.09.2026,Mohali,Secondary Points,,Waste In,140,102,143,209,180,Week total 774 T
-02.09.2026,Mohali,Secondary Points,,Waste Out,133,0,100,168,107,Week total 508 T
-02.09.2026,Mohali,Secondary Points,,Balance Waste,,,,,967
-02.09.2026,Mohali,GVP,,Date,27.08.2026,28.08.2026,29.08.2026,31.08.2026,01.09.2026,Remarks
-02.09.2026,Mohali,GVP,,Total,,,,,47
-02.09.2026,Mohali,GVP,,Clear,2,0,2,6,4,43 not clear
-02.09.2026,Mohali,Processing Plant,Jagatpura Plant,Date,01.09.2026,Remarks
-02.09.2026,Mohali,Processing Plant,Jagatpura Plant,Waste In,127,Week total 746 T
-02.09.2026,Mohali,Processing Plant,Jagatpura Plant,Waste Out,169,Week total 1122 T
-02.09.2026,Mohali,Processing Plant,Jagatpura Plant,Balance Waste,9762
-02.09.2026,Mohali,Processing Plant,Shahimajra Plant,Date,01.09.2026,Remarks
-02.09.2026,Mohali,Processing Plant,Shahimajra Plant,Waste In,35,Week total 132 T
-02.09.2026,Mohali,Processing Plant,Shahimajra Plant,Waste Out,0,Nil all week
-02.09.2026,Mohali,Processing Plant,Shahimajra Plant,Balance Waste,1821
-02.09.2026,Mohali,Patrol Teams,,Date,01.09.2026,Remarks
-02.09.2026,Mohali,Patrol Teams,,Total Teams,4
-02.09.2026,Mohali,Patrol Teams,,Working,0
-02.09.2026,Mohali,Patrol Teams,,Load Collected (kg),0,Nil all week
-02.09.2026,Mohali,Points (point-wise),,Zone,No.,Location,Clearance / balance
-02.09.2026,Mohali,Points (point-wise),,,,Sec-67 City Park,195
-02.09.2026,Mohali,Points (point-wise),,,,Industrial Area Ph-8,154
-02.09.2026,Mohali,Points (point-wise),,,,Ph-9 Near H.P.,100
-02.09.2026,Mohali,Points (point-wise),,,,Sector 80 Near Mohali Firni,94
-02.09.2026,Mohali,Points (point-wise),,,,Phase-3A,80
-02.09.2026,Mohali,Points (point-wise),,,,Mataur Sec-71,75
-02.09.2026,Mohali,Points (point-wise),,,,Ph-11 Near Bab White House,65
-02.09.2026,Mohali,Points (point-wise),,,,Ph-10 Manav Mangal School,50
-02.09.2026,Mohali,Points (point-wise),,,,Sec-77 Opp. Homeland,45
-02.09.2026,Mohali,Points (point-wise),,,,Sec-57,33
-02.09.2026,Mohali,Points (point-wise),,,,Phase-6,29
-02.09.2026,Mohali,Points (point-wise),,,,Pind Mohali Phase-1,29
-02.09.2026,Mohali,Points (point-wise),,,,Sec-69 Near Gurukul School,18
-02.09.2026,Mohali,Sweeping - Main Roads,Main Roads,Date,Targeted (KMs),Achieved (KMs),Remarks
-02.09.2026,Mohali,Sweeping - Main Roads,Main Roads,27.08.2026,145.48,167
-02.09.2026,Mohali,Sweeping - Main Roads,Main Roads,28.08.2026,139,187
-02.09.2026,Mohali,Sweeping - Main Roads,Main Roads,29.08.2026,145.48,156
-02.09.2026,Mohali,Sweeping - Main Roads,Main Roads,31.08.2026,139,194
-02.09.2026,Mohali,Machines - Main Roads,Main Roads,Machines,As per RFP,Deployed,Pending / remarks
-02.09.2026,Mohali,Machines - Main Roads,Main Roads,Mechanical Sweeping Machines,4,4
-02.09.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,02.09.2026,Remarks
-02.09.2026,Patiala,Status,ISWM 60 Wards,B2B Collection (units),109000,90-95%,D2D by concessionaire in 11 slum areas; 410 uniforms and 60 ID cards issued
-02.09.2026,Patiala,Status,ISWM 60 Wards,Daily Wards Collection,60,60
-02.09.2026,Patiala,Status,ISWM 60 Wards,B2B Rehri,545,519
-02.09.2026,Patiala,Status,ISWM 60 Wards,Supervisors,55,60,All mapped
-02.09.2026,Patiala,Status,ISWM 60 Wards,B2B Mini Tipper Vehicles,166,92,MC 52 and concessionaire 40
-02.09.2026,Patiala,Status,ISWM 60 Wards,Patrol Teams,2,7
-02.09.2026,Patiala,Status,ISWM 60 Wards,Rapid Action Teams,3,2,All RATs are working
-02.09.2026,Patiala,Status,ISWM 60 Wards,Daily Waste Collected (TPD),173,0,Weighbridge obstructed; notice issued 02.09.2026
-02.09.2026,Patiala,Status,ISWM 60 Wards,Garbage Vulnerable Points,176,78,176 geo-tagged; 78 touched regularly; 6 eliminated
-02.09.2026,Patiala,Status,ISWM 60 Wards,Secondary Garbage Points,17,17,4 compactor sites and 7 bin sites
-02.09.2026,Patiala,GVP,,Date,27.08.2026,28.08.2026,29.08.2026,31.08.2026,01.09.2026,02.09.2026,Remarks
-02.09.2026,Patiala,GVP,,Total,,,,,,170
-02.09.2026,Patiala,GVP,,Clear,84,49,84,78,73,101,69 not clear
-02.09.2026,Patiala,GVP,,Eliminated,,,,,,6,Eliminated to date as reported on 02.09.2026
-02.09.2026,Patiala,Processing Plant,,Date,02.09.2026,Remarks
-02.09.2026,Patiala,Processing Plant,,Balance Waste,12246,Dump issue all week; 7453.92 MT processed so far
-02.09.2026,Patiala,Patrol Teams,,Date,02.09.2026
-02.09.2026,Patiala,Patrol Teams,,Total Teams,7
-02.09.2026,Patiala,Patrol Teams,,Working,7
-02.09.2026,Patiala,Points (point-wise),,Zone,No.,Location,Clearance / balance
-02.09.2026,Patiala,Points (point-wise),,,,Arya Samaj,100%
-02.09.2026,Patiala,Points (point-wise),,,,23 No. Phatak,100%
-02.09.2026,Patiala,Points (point-wise),,,,Sirhind Road Bypass,100%
-02.09.2026,Patiala,Points (point-wise),,,,Samania Gate,80%
-02.09.2026,Patiala,Points (point-wise),,,,Old Bus Stand Flyover,80%
-02.09.2026,Patiala,Points (point-wise),,,,DCW,80%
-02.09.2026,Patiala,Points (point-wise),,,,Focal Point,80%
-02.09.2026,Patiala,Points (point-wise),,,,MRF Center Focal Point,80%
-02.09.2026,Patiala,Points (point-wise),,,,Kirpal Dairy,80%
-02.09.2026,Patiala,Points (point-wise),,,,Old Sabzi Mandi,80%
-02.09.2026,Patiala,Points (point-wise),,,,Gurbaksh Colony,80%
-02.09.2026,Patiala,Points (point-wise),,,,Anardana Chowk,60%
-02.09.2026,Patiala,Points (point-wise),,,,Rehdi Market,60%
-02.09.2026,Patiala,Points (point-wise),,,,Lahori Gate,40%
-02.09.2026,Patiala,Points (point-wise),,,,Modi Mandir,40%
-02.09.2026,Patiala,Points (point-wise),,,,Model Town,0%
-02.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),Date,Targeted (KMs),Achieved (KMs),Remarks
-02.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),27.08.2026,75.45,13,11 km mechanical and 2 km manual sweeping
-02.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),29.08.2026,77.256,0,No work due to strike
-02.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),31.08.2026,77.37,0,6 km deep cleaning; no mechanical sweeping
-02.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),01.09.2026,77.37,0,200 m manual cleaning; no mechanical sweeping
-02.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),02.09.2026,77.37,0,No satisfactory cleaning
-02.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Machines,As per RFP,Deployed,Pending / remarks
-02.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Road Sweeper / Mechanical Sweeper,5,3,Termination under process
-02.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Road Washer,5,2,Termination under process
-02.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Vacuum Leaf / Litter Picker,5,2,Termination under process
-09.09.2026,Amritsar,Status,41 Wards,Parameter,Required,09.09.2026,Remarks
-09.09.2026,Amritsar,Status,41 Wards,B2B Collection (units),337289,85%,"282,366 units in scheduled shift; 54,923 in later shifts"
-09.09.2026,Amritsar,Status,41 Wards,Daily Wards Collection,85,82,QR monitoring covers 50-60 percent of field operations
-09.09.2026,Amritsar,Status,41 Wards,B2B Rehri,500,425,Additional requirement 75 rickshaws
-09.09.2026,Amritsar,Status,41 Wards,B2B Mini Tipper Vehicles,256,244,Additional requirement 12
-09.09.2026,Amritsar,Status,41 Wards,B2B Trolley,93,93
-09.09.2026,Amritsar,Status,41 Wards,Waste Collectors,1687,1575,Norm 1 per 200 generators
-09.09.2026,Amritsar,Status,41 Wards,Supervisors,177,162,Norm 1 per 10 workers
-09.09.2026,Amritsar,Status,41 Wards,Patrol Teams,16,10,Two 8-hour shifts required
-09.09.2026,Amritsar,Status,41 Wards,Rapid Action Teams,1,5,Deployed for emergency sanitation
-09.09.2026,Amritsar,Status,41 Wards,Daily Waste Collected (TPD),574,710,T1 300 plus-minus 20 percent; T2 274
-09.09.2026,Amritsar,Status,41 Wards,Garbage Vulnerable Points,,28,And 200 to 250 open spots; portal from 05.09.2026
-09.09.2026,Amritsar,Status,41 Wards,Secondary Garbage Points / RMCs,,4 operational,"Ranjit Avenue, Jahajgarh, Naraingarh, Hall Gate"
-09.09.2026,Amritsar,Status,44 Wards — North,Parameter,Required,09.09.2026,Remarks
-09.09.2026,Amritsar,Status,44 Wards — North,B2B Collection (units),73807,2700,"Commercial 17,672 and residential 56,135"
-09.09.2026,Amritsar,Status,44 Wards — North,Daily Wards Collection,17,3,"Wards 3, 6 and 7 complete"
-09.09.2026,Amritsar,Status,44 Wards — North,B2B Rehri,50,5,100 percent by 07.09.2026
-09.09.2026,Amritsar,Status,44 Wards — North,B2B Mini Tipper Vehicles,70,16,14 by 07.09.2026; 10 more by 10.09.2026; balance by 15.09.2026
-09.09.2026,Amritsar,Status,44 Wards — North,B2B Trolley,18,4,100 percent by 15.09.2026
-09.09.2026,Amritsar,Status,44 Wards — North,Secondary Collection Vehicles,6,4,100 percent by 15.09.2026
-09.09.2026,Amritsar,Status,44 Wards — North,Waste Collectors,370,60,100 percent by 15.09.2026
-09.09.2026,Amritsar,Status,44 Wards — North,Supervisors,37,4,12 surveyors extra
-09.09.2026,Amritsar,Status,44 Wards — North,Patrol Teams,4,0,4 by 10.09.2026
-09.09.2026,Amritsar,Status,44 Wards — North,Rapid Action Teams,1,0,1 by 04.09.2026
-09.09.2026,Amritsar,Patrol Teams,,Date,03.09.2026,04.09.2026,05.09.2026,06.09.2026,07.09.2026,09.09.2026,Remarks
-09.09.2026,Amritsar,Patrol Teams,,Total Teams,10,10,10,10,10,10
-09.09.2026,Amritsar,Patrol Teams,,Working,10,10,10,10,10,10
-09.09.2026,Amritsar,Patrol Teams,,Teams on Strike,0,0,0,0,0,0
-09.09.2026,Amritsar,Patrol Teams,,Load Collected (kg),74105,76475,73650,77870,75050,77250,"Week total 454,400 kg"
-09.09.2026,Amritsar,GVP,,Date,03.09.2026,Remarks
-09.09.2026,Amritsar,GVP,,Total,28,And 200 to 250 open spots; daily clearance not filled
-09.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Date,Targeted (KMs),Achieved (KMs),Remarks
-09.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,03.09.2026,192,16,Sporadic operations; minimal supervision; SCN for termination issued
-09.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,04.09.2026,192,18
-09.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,05.09.2026,192,17
-09.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,06.09.2026,192,19
-09.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,07.09.2026,192,16
-09.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,08.09.2026,192,15
-09.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,09.09.2026,192,20
-09.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Machines,As per RFP,Deployed,Pending / remarks
-09.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Road Sweeping Machine,4,2,2 pending
-09.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Water Tanker,4,2,2 pending
-09.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Tractor Trolley,4,4
-09.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Litter Picker,4,0,4 pending
-09.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Date,Targeted (KMs),Achieved (KMs),Remarks
-09.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,03.09.2026,175,0,Manpower issue
-09.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,04.09.2026,175,0,Manpower issue
-09.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,05.09.2026,175,115.45,Directed to focus on deep cleaning this month
-09.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,06.09.2026,175,127.3
-09.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,07.09.2026,175,94.5
-09.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,08.09.2026,,Week off,Week off
-09.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,09.09.2026,175,147.7
-09.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Machines,As per RFP,Deployed,Pending / remarks
-09.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Mechanical Sweeping Machine,4,4
-09.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Road Washer,4,2,Balance 2 by 15.09.2026
-09.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Tractor Trolley,8,6,2 by 07.09.2026
-09.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Litter Picker,12,12
-09.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Water Tanker,8,6,2 by 07.09.2026
-09.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Bush Cutter,20,20
-09.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Date,Targeted (KMs),Achieved (KMs),Remarks
-09.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),03.09.2026,60,0,Rain
-09.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),04.09.2026,60,0,Rain
-09.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),05.09.2026,60,60
-09.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),06.09.2026,,Sunday,Sunday
-09.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),07.09.2026,60,36,One road sweeper broke down
-09.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),08.09.2026,60,61.76
-09.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),09.09.2026,60,60
-09.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Machines,As per RFP,Deployed,Pending / remarks
-09.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Road Sweeping,2,2
-09.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Litter Picker,2,2
-09.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Water Washer,2,2
-09.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Tractor Trolley,4,4
-09.09.2026,Mohali,Status,D2D Collection,Parameter,Required,09.09.2026,Remarks
-09.09.2026,Mohali,Status,D2D Collection,B2B Collection (units),70000,95%,"Waste generator mapping survey stopped by union; phases 1, 2, 3-A, 4, 5, 6, 10 and villages done"
-09.09.2026,Mohali,Status,D2D Collection,Daily Wards Collection,50,50
-09.09.2026,Mohali,Status,D2D Collection,B2B Rehri,,466
-09.09.2026,Mohali,Status,D2D Collection,Supervisors,18,18,Deployed
-09.09.2026,Mohali,Status,D2D Collection,B2B Mini Tipper Vehicles,60,50,Required Con 35 and MC 25; deployed Con 27 and MC 23
-09.09.2026,Mohali,Status,D2D Collection,Secondary Collection Vehicles,,30
-09.09.2026,Mohali,Status,D2D Collection,Patrol Teams,4,4,Reported as deployed
-09.09.2026,Mohali,Status,D2D Collection,Daily Waste Collected (TPD),100,160-195
-09.09.2026,Mohali,Status,D2D Collection,Garbage Vulnerable Points,,51,Reported as 51/159; Conc. supervisor and MC SI to monitor
-09.09.2026,Mohali,Secondary Points,,Date,02.09.2026,03.09.2026,04.09.2026,05.09.2026,06.09.2026,07.09.2026,08.09.2026,09.09.2026
-09.09.2026,Mohali,Secondary Points,,Waste In,204,142,162,171,Sunday,251,149,149
-09.09.2026,Mohali,Secondary Points,,Waste Out,166,193,193,179,Sunday,154,186,84
-09.09.2026,Mohali,Secondary Points,,Balance Waste,738,964,934,926,Sunday,976,934,917
-09.09.2026,Mohali,GVP,,Date,02.09.2026,03.09.2026,04.09.2026,05.09.2026,06.09.2026,07.09.2026,08.09.2026,09.09.2026
-09.09.2026,Mohali,GVP,,Total,49,51,51,51,Sunday,51,51,51
-09.09.2026,Mohali,GVP,,Clear,9,13,7,10,Sunday,12,7,9
-09.09.2026,Mohali,Processing Plant,Jagatpura Plant,Date,02.09.2026,03.09.2026,04.09.2026,05.09.2026,06.09.2026,07.09.2026,08.09.2026,09.09.2026
-09.09.2026,Mohali,Processing Plant,Jagatpura Plant,Waste In,158,124,145,111,Sunday,120,186,230
-09.09.2026,Mohali,Processing Plant,Jagatpura Plant,Waste Out,50,295,225,225,Sunday,193,0,200
-09.09.2026,Mohali,Processing Plant,Jagatpura Plant,Balance Waste,9870,9699,9619,9505,Sunday,9498,9684,9714
-09.09.2026,Mohali,Processing Plant,Shahimajra Plant,Date,02.09.2026,03.09.2026,04.09.2026,05.09.2026,06.09.2026,07.09.2026,08.09.2026,09.09.2026,Remarks
-09.09.2026,Mohali,Processing Plant,Shahimajra Plant,Waste In,36,17,39.5,25.5,Sunday,9,12,25
-09.09.2026,Mohali,Processing Plant,Shahimajra Plant,Waste Out,0,0,0,0,Sunday,0,0,0,Nil all week
-09.09.2026,Mohali,Processing Plant,Shahimajra Plant,Balance Waste,1857,1874,1914,1940,Sunday,1991,2003,2028
-09.09.2026,Mohali,Patrol Teams,,Date,02.09.2026,03.09.2026,04.09.2026,05.09.2026,06.09.2026,07.09.2026,08.09.2026,09.09.2026
-09.09.2026,Mohali,Patrol Teams,,Total Teams,4,4,4,4,Sunday,4,4,4
-09.09.2026,Mohali,Patrol Teams,,Working,0,0,0,0,Sunday,0,0,0
-09.09.2026,Mohali,Patrol Teams,,Load Collected (kg),0,0,0,0,Sunday,0,0,0
-09.09.2026,Mohali,Points (point-wise),,Zone,No.,Location,Clearance / balance
-09.09.2026,Mohali,Points (point-wise),,,,Industrial Area Ph-8,187
-09.09.2026,Mohali,Points (point-wise),,,,Ph-9 Near H.P.,168
-09.09.2026,Mohali,Points (point-wise),,,,Sec-67 City Park,127
-09.09.2026,Mohali,Points (point-wise),,,,Ph-11 Near Bab White House,84
-09.09.2026,Mohali,Points (point-wise),,,,Sec-77 Opp. Homeland,83
-09.09.2026,Mohali,Points (point-wise),,,,Phase-3A,82
-09.09.2026,Mohali,Points (point-wise),,,,Ph-10 Manav Mangal School,75
-09.09.2026,Mohali,Points (point-wise),,,,Phase-6,37
-09.09.2026,Mohali,Points (point-wise),,,,Pind Mohali Phase-1,36
-09.09.2026,Mohali,Points (point-wise),,,,Sec-57,35
-09.09.2026,Mohali,Points (point-wise),,,,Sector 80 Near Mohali Firni,32
-09.09.2026,Mohali,Points (point-wise),,,,Mataur Sec-71,30
-09.09.2026,Mohali,Points (point-wise),,,,Sec-69 Near Gurukul School,23
-09.09.2026,Mohali,Sweeping - Main Roads,Main Roads,Date,Targeted (KMs),Achieved (KMs),Remarks
-09.09.2026,Mohali,Sweeping - Main Roads,Main Roads,02.09.2026,139,178.60
-09.09.2026,Mohali,Sweeping - Main Roads,Main Roads,03.09.2026,145.48,162
-09.09.2026,Mohali,Sweeping - Main Roads,Main Roads,04.09.2026,139,173
-09.09.2026,Mohali,Sweeping - Main Roads,Main Roads,05.09.2026,145.48,150
-09.09.2026,Mohali,Sweeping - Main Roads,Main Roads,06.09.2026,,Sunday,Sunday
-09.09.2026,Mohali,Sweeping - Main Roads,Main Roads,07.09.2026,139,176.80
-09.09.2026,Mohali,Sweeping - Main Roads,Main Roads,08.09.2026,145.48,182.70
-09.09.2026,Mohali,Sweeping - Main Roads,Main Roads,09.09.2026,139,229.40
-09.09.2026,Mohali,Machines - Main Roads,Main Roads,Machines,As per RFP,Deployed,Pending / remarks
-09.09.2026,Mohali,Machines - Main Roads,Main Roads,Mechanical Sweeping Machines,4,4
-09.09.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,09.09.2026,Remarks
-09.09.2026,Patiala,Status,ISWM 60 Wards,B2B Collection (units),109000,90-95%,Concessionaire collecting in all 13 slum areas (2 added last week)
-09.09.2026,Patiala,Status,ISWM 60 Wards,Daily Wards Collection,60,60
-09.09.2026,Patiala,Status,ISWM 60 Wards,B2B Rehri,545,519
-09.09.2026,Patiala,Status,ISWM 60 Wards,Supervisors,55,60,All mapped
-09.09.2026,Patiala,Status,ISWM 60 Wards,B2B Mini Tipper Vehicles,166,92,MC 52 and concessionaire 40; all vehicles deployed
-09.09.2026,Patiala,Status,ISWM 60 Wards,Secondary Collection Vehicles,,22,MC 17 (of 15) and concessionaire 5
-09.09.2026,Patiala,Status,ISWM 60 Wards,Patrol Teams,2,7
-09.09.2026,Patiala,Status,ISWM 60 Wards,Rapid Action Teams,3,2,RATs are working as collection vehicles
-09.09.2026,Patiala,Status,ISWM 60 Wards,Daily Waste Collected (TPD),173,0,"Waste blocking dumpsite weighbridge; 8,317.47 MT processed so far; 12,084.55 MT pending"
-09.09.2026,Patiala,Status,ISWM 60 Wards,Garbage Vulnerable Points,176,88,176 geo-tagged; 88 touched regularly; 6 eliminated
-09.09.2026,Patiala,Status,ISWM 60 Wards,Secondary Garbage Points,17,17,4 compactor sites and 7 bin sites
-09.09.2026,Patiala,GVP,,Date,03.09.2026,04.09.2026,05.09.2026,06.09.2026,07.09.2026,08.09.2026,09.09.2026
-09.09.2026,Patiala,GVP,,Total,170,170,170,Weekly off,170,170,170
-09.09.2026,Patiala,GVP,,Clear,85,80,84,Weekly off,80,111,89
-09.09.2026,Patiala,Processing Plant,,Date,03.09.2026,04.09.2026,05.09.2026,06.09.2026,07.09.2026,08.09.2026,09.09.2026,Remarks
-09.09.2026,Patiala,Processing Plant,,Waste In,NA,NA,NA,Weekly off,NA,NA,NA,Incoming waste not weighed; weighbridge blocked
-09.09.2026,Patiala,Processing Plant,,Waste Out,NA,NA,NA,Weekly off,22.325,85.74,NA
-09.09.2026,Patiala,Processing Plant,,Balance Waste,Dump issue,Dump issue,Dump issue,Weekly off,12170.29,12084.55,NA
-09.09.2026,Patiala,Patrol Teams,,Date,03.09.2026,04.09.2026,05.09.2026,06.09.2026,07.09.2026,08.09.2026,09.09.2026
-09.09.2026,Patiala,Patrol Teams,,Total Teams,7,7,7,Weekly off,7,7,7
-09.09.2026,Patiala,Patrol Teams,,Working,6,7,7,Weekly off,7,7,10
-09.09.2026,Patiala,Patrol Teams,,Teams on Strike,1,0,0,Weekly off,0,0,0
-09.09.2026,Patiala,Patrol Teams,,Load Collected (kg),NA,5490,NA,Weekly off,NA,NA,5890
-09.09.2026,Patiala,Points (point-wise),,Zone,No.,Location,Clearance / balance
-09.09.2026,Patiala,Points (point-wise),,,,Samania Gate,100%
-09.09.2026,Patiala,Points (point-wise),,,,Arya Samaj,100%
-09.09.2026,Patiala,Points (point-wise),,,,23 No. Phatak,100%
-09.09.2026,Patiala,Points (point-wise),,,,DCW,100%
-09.09.2026,Patiala,Points (point-wise),,,,Focal Point,100%
-09.09.2026,Patiala,Points (point-wise),,,,Old Bus Stand Flyover,84%
-09.09.2026,Patiala,Points (point-wise),,,,MRF Center Focal Point,84%
-09.09.2026,Patiala,Points (point-wise),,,,Sirhind Road Bypass,67%
-09.09.2026,Patiala,Points (point-wise),,,,Rehdi Market,67%
-09.09.2026,Patiala,Points (point-wise),,,,Model Town,50%
-09.09.2026,Patiala,Points (point-wise),,,,Anardana Chowk,50%
-09.09.2026,Patiala,Points (point-wise),,,,Kirpal Dairy,50%
-09.09.2026,Patiala,Points (point-wise),,,,Old Sabzi Mandi,50%
-09.09.2026,Patiala,Points (point-wise),,,,Lahori Gate,50%
-09.09.2026,Patiala,Points (point-wise),,,,Gurbaksh Colony,33%
-09.09.2026,Patiala,Points (point-wise),,,,Modi Mandir,33%
-17.09.2026,Mohali,Status,D2D Collection,Parameter,Required by RFP,10.09.2026,17.09.2026,Notes/Remarks
-17.09.2026,Mohali,Status,D2D Collection,B2B Collection / -Waste Generators,"70,000",95%
-17.09.2026,Mohali,Status,D2D Collection,Daily Wards Collection,50,50
-17.09.2026,Mohali,Status,D2D Collection,B2B Collection / (Rehri) Vehicles,,466
-17.09.2026,Mohali,Status,D2D Collection,Mini Tipper Vehicles / (Primary),Con: 35; MC: 25,Con: 27; MC 23
-17.09.2026,Mohali,Status,D2D Collection,Secondary Collection Vehicles,,30
-17.09.2026,Mohali,Status,D2D Collection,Waste Collectors
-17.09.2026,Mohali,Status,D2D Collection,Supervisors,18,50,18
-17.09.2026,Mohali,Status,D2D Collection,Patrol Teams,4,4
-17.09.2026,Mohali,Status,D2D Collection,Daily Waste Collected (in TPD),100,160-195
-17.09.2026,Mohali,Status,D2D Collection,GVPs,0,51/159,53/159
-17.09.2026,Mohali,Status,D2D Collection,Secondary Garbage Points,,,,"• As per report of Area Sanitary Inspectors, / 689 ton waste remains at RMC Points."
-17.09.2026,Mohali,Status,D2D Collection,Waste Collection- / Road Sweeping & Drain Silt,,,,• Sweeping Collection Daily / • Monitored Daily
-17.09.2026,Mohali,Status,D2D Collection,Command Centre- / Complaint Redressal,5 IVR / System Helplines,2 IVR System Helplines Operational
-17.09.2026,Mohali,Secondary Points,,Waste / Date,10.09.2026,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026,Total
-17.09.2026,Mohali,Secondary Points,,In Waste,165,35,48,SUNDAY,51,57,89,198,643
-17.09.2026,Mohali,Secondary Points,,Out Waste,137,30,112,,80,98,110,202,769
-17.09.2026,Mohali,Secondary Points,,Balance Waste,946,952,818,,785,744,670,689,689
-17.09.2026,Mohali,GVP,,GVPs Cleared,10.09.2026,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026,Total
-17.09.2026,Mohali,GVP,,Total,51,51,51,SUNDAY,51,53,53,53,363
-17.09.2026,Mohali,GVP,,Clear,16,03,21,,16,18,15,16,105
-17.09.2026,Mohali,GVP,,Not Clear,35,48,30,,35,35,38,37,258
-17.09.2026,Mohali,Processing Plant,Jagatpura Plant,Waste Tracking,10.09.2026,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026,Total
-17.09.2026,Mohali,Processing Plant,Jagatpura Plant,In Waste,186,158,55,SUNDAY,197,67,52,106,821
-17.09.2026,Mohali,Processing Plant,Jagatpura Plant,Out Waste,Nil,145,Nil,,200,50,151,80,626
-17.09.2026,Mohali,Processing Plant,Jagatpura Plant,Balance Waste,9900,9913,9968,,9965,9982,9883,9909,"9,909"
-17.09.2026,Mohali,Processing Plant,Shahimajra Plant,Waste Tracking,10.09.2026,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026,Total
-17.09.2026,Mohali,Processing Plant,Shahimajra Plant,In Waste,13,21,22,SUNDAY,29,0,33,0,118
-17.09.2026,Mohali,Processing Plant,Shahimajra Plant,Out Waste,Nil,Nil,Nil,,Nil,Nil,Nil,Nil,0
-17.09.2026,Mohali,Processing Plant,Shahimajra Plant,Balance Waste,2041,2062,2084,,2113,2113,2146,2146,2146
-17.09.2026,Mohali,Patrol Teams,,Working Status,10.09.2026,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026
-17.09.2026,Mohali,Patrol Teams,,Total Teams,4,4,4,SUNDAY,4,4,4,4
-17.09.2026,Mohali,Patrol Teams,,Teams Working,2,1,0,,1,1,Nil,0
-17.09.2026,Mohali,Patrol Teams,,Teams on Strike,3,3,4,,3,3,4,0
-17.09.2026,Mohali,Patrol Teams,,Load Collected,1470Kg,276 Kg,Nil,,270 Kg,250 Kg,Nil,Nil
-17.09.2026,Mohali,Points,,Zone No.,No. of RMC,Location of RMC Point,Balance Waste at RMC / (Remaining Backlog - Tonnage)
-17.09.2026,Mohali,Points,,1,1,Phase-6,63 Ton
-17.09.2026,Mohali,Points,,1,2,Pind Mohali Phase-1,64 Ton
-17.09.2026,Mohali,Points,,1,3,Sec-57,86 Ton
-17.09.2026,Mohali,Points,,1,5,Industrial Area Ph-8,76 Ton
-17.09.2026,Mohali,Points,,2,6,Phase-3A,64 Ton
-17.09.2026,Mohali,Points,,2,7,"Sec-69, Near Gurukul School",36 Ton
-17.09.2026,Mohali,Points,,2,8,Mataur Sec-71,40 Ton
-17.09.2026,Mohali,Points,,3,9,"Ph-9, Near H.P.",80 Ton
-17.09.2026,Mohali,Points,,3,10,"Ph-10, Manav Mangal School",15 Ton
-17.09.2026,Mohali,Points,,3,11,"Ph-11, Near Bab White House",35 Ton
-17.09.2026,Mohali,Points,,3,12,"sec-67, City Park",91 Ton
-17.09.2026,Mohali,Points,,4,13,Sector 80 near Mohali Firni,4 Ton
-17.09.2026,Mohali,Points,,4,14,"Sec-77, Opp. Homeland",35 Ton
-17.09.2026,Mohali,Points,,Total,,,689 Ton
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,Date,Targeted (KMs),Achieved (KMs),Shortfall (KMs),Remarks / Reasons for Shortfall
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,10.09.2026 (Thursday),145.48,172.7,,-
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,11.09.2026 (Friday),139,164.8
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,12.09.2026 (Saturday),145.48,144.1
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,13.09.2026,SUNDAY
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,14.09.2026 (Monday),139,217.4
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,15.09.2026 (Tuesday),145.48,152.2
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,16.09.2026 (Wednesday),139,170.5
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,17.09.2026 (Thursday),145.48,138.4,7.08,Due to blockage of road.
-17.09.2026,Mohali,Sweeping - Main Roads,Main Roads,Total
-17.09.2026,Mohali,Machines - Main Roads,Main Roads,MECHANICAL SWEEPING / MACHINES,As per RFP,Deployed,Details of Deployed Machines,Pending Deployment Timeline / (if any)
-17.09.2026,Mohali,Machines - Main Roads,Main Roads,,4,4
-17.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Datev,Targeted (KMs),Achieved (KMs),Remarks
-17.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),11.09.2026,60,64.60
-17.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),12.09.2026,60,62.88
-17.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),13.09.2026,-,NOT WORKING,Sunday off
-17.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),14.09.2026,60,NOT WORKING,Due to rain machines could not operate
-17.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),15.09.2026,60,62.00
-17.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),16.09.2026,60,18.84,Due to rain operation stop so route pending
-17.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),17.09.2026,60,59.43
-17.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Total,360,267.75
-17.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Machines,As per RFP,Deployed,Pending Deployment
-17.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Road Sweeping,2,2,0
-17.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Litter Picker,2,2,0
-17.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Tractor Trolley,4,4,0
-17.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Water Washer,2,2,0
-17.09.2026,Amritsar,Status,41 Wards,Parameter,Required / (as per norms),02.09.2026,09.9.2026,17.9.2026,Remarks / Action Plan with Timeline
-17.09.2026,Amritsar,Status,41 Wards,B2B Collection (Total No. / % covered),"337,289",85 %,,,"Scheduled shift: 282,366 units covered; In Subsequent shifts: 54,923 units (8,548 residential + 46,375 commercial); Commercial establishments are serviced in afternoon/evening hours by design; Single-shift gap: Additional fleet required to cover 54,923 units in one scheduled shift."
-17.09.2026,Amritsar,Status,41 Wards,Daily Wards Collection (No. of wards),85 / 5,82 / 5,,,"QR monitoring covers ~50–60% of field ops; rickshaw/trolley tracked via Beat Supervisor, Gate Passes & Weighbridge records. No additional requirement."
-17.09.2026,Amritsar,Status,41 Wards,B2B Rehri (No.),500,425,425,425,Additional requirement: 75 Rickshaws. Capacity 200 units/shift; deployed in narrow lanes.
-17.09.2026,Amritsar,Status,41 Wards,B2B Mini Tipper Vehicles,256,244,244,249,Additional requirement: 24 expected by 20-9-2026
-17.09.2026,Amritsar,Status,41 Wards,B2B Trolley,93,93
-17.09.2026,Amritsar,Status,41 Wards,Secondary Collection Vehicles (MC / Conc.),Same as primary fleet,24 Big Tippers / + 93 Trolleys
-17.09.2026,Amritsar,Status,41 Wards,Waste Collectors (1 per 200 generators),"1,687",1575,,1695
-17.09.2026,Amritsar,Status,41 Wards,Supervisors (1/200 generators or 1/10 workers),177,162,162
-17.09.2026,Amritsar,Status,41 Wards,Parameter,Required / (as per norms),02.09.2026,09.9.2026,17.9.2026,Remarks / Action Plan with Timeline
-17.09.2026,Amritsar,Status,41 Wards,Patrol Teams / Patrolling Vehicles (Two 8-hr Shifts),16,10,,,As required
-17.09.2026,Amritsar,Status,41 Wards,"Rapid Action Teams (RAT) (Vehicles, Manpower & Shifts)",Min. 1 dedicated team,5,,,"Deployed for emergency sanitation, complaint response & special events. No additional requirement."
-17.09.2026,Amritsar,Status,41 Wards,Daily Waste Collected (in TPD),T1: 300 ±20% / T2: 274,710 MT/day,,,Existing generation rates require repeated transportation & processing throughout the day.
-17.09.2026,Amritsar,Status,41 Wards,Daily Waste Processed (in TPD),—,—,—
-17.09.2026,Amritsar,Status,41 Wards,Garbage Vulnerable Points (GVPs),Zero; visibly clean city within 15 days of LoI.,28 (and 200 to 250 Open Spots),28 (and 200 to 250 Open Spots)
-17.09.2026,Amritsar,Status,41 Wards,Secondary Garbage Points / RMCs Available,Vendor to establish & maintain / MCA to provide/facilitate suitable land,4 operational,,,Ranjit Avenue - / Jahajgarh / Naraingarh / Hall Gate
-17.09.2026,Amritsar,Status,41 Wards,Command Centre – Complaint Redressal (IVR / Helpline),"Command Centre - Room No.226, MC Office. Toll Free No. 1800-203-5850",,,,Functional
-17.09.2026,Amritsar,Status,44 Wards — North,Parameter,Required / (as per norms),17.09.2026,Remarks / Action Plan with Timeline
-17.09.2026,Amritsar,Status,44 Wards — North,B2B Collection (Total No. / % covered),68000,13475,Commercial -Survey Under progress; Residential - Survey Under progress
-17.09.2026,Amritsar,Status,44 Wards — North,Daily Wards Collection (No. of wards),13,4,"Ward No. 1,2,3,82,85 [4 Complete (100%)]"
-17.09.2026,Amritsar,Status,44 Wards — North,B2B Rehri (No.),50,33,Balance by 30-9-2026
-17.09.2026,Amritsar,Status,44 Wards — North,B2B Mini Tipper Vehicles,70,26,"16 by 19-9-2026, 6 by 23-9-2026,6 by 30-9-2026,6 by 7-10-2026"
-17.09.2026,Amritsar,Status,44 Wards — North,B2B Trolley,18,4,100% by 30-9-2026
-17.09.2026,Amritsar,Status,44 Wards — North,Secondary Collection Vehicles (MC / Conc.),06,4,100% by 30-9-2026
-17.09.2026,Amritsar,Status,44 Wards — North,Waste Collectors (1 per 200 generators),340,85,100% by 30.09.2026
-17.09.2026,Amritsar,Status,44 Wards — North,Supervisors (1/200 generators or 1/10 workers),34,12,24 surveyors more to hire
-17.09.2026,Amritsar,Status,44 Wards — North,Patrol Teams / Patrolling Vehicles (Two 8-hr Shifts),04,1,03 by 30.09.2026
-17.09.2026,Amritsar,Status,44 Wards — North,"Rapid Action Teams (RAT) (Vehicles, Manpower & Shifts)",01,0,01 by 30.09.2026
-17.09.2026,Amritsar,Secondary Points,,Date,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026,Total
-17.09.2026,Amritsar,Secondary Points,,Waste In,Cleaned Daily
-17.09.2026,Amritsar,Secondary Points,,Waste Out
-17.09.2026,Amritsar,Secondary Points,,Balance Waste
-17.09.2026,Amritsar,GVP,,Date,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026
-17.09.2026,Amritsar,GVP,,Total,Cleaned Daily
-17.09.2026,Amritsar,GVP,,Clear
-17.09.2026,Amritsar,GVP,,Not Clear
-17.09.2026,Amritsar,Processing Plant,,Date,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026
-17.09.2026,Amritsar,Processing Plant,,Waste In
-17.09.2026,Amritsar,Processing Plant,,Waste Out
-17.09.2026,Amritsar,Processing Plant,,Balance Waste
-17.09.2026,Amritsar,Processing Plant,,Date,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026
-17.09.2026,Amritsar,Processing Plant,,Waste In
-17.09.2026,Amritsar,Processing Plant,,Waste Out
-17.09.2026,Amritsar,Processing Plant,,Balance Waste
-17.09.2026,Amritsar,Patrol Teams,,Date,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026
-17.09.2026,Amritsar,Patrol Teams,,Total Teams,10,10,10,10,10,10,10
-17.09.2026,Amritsar,Patrol Teams,,Working,10,10,10,10,10,10,08
-17.09.2026,Amritsar,Patrol Teams,,Teams on Strike,0,0,0,0,0,0,02 (breakdown)
-17.09.2026,Amritsar,Patrol Teams,,Load Collected,"74,105 Kg","76,475 Kg","73,650 kg","77,870 kg","75,050 kg","77,250 Kg","52,250 Kg"
-17.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-17.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,11.09.2026,192 Kms Daily,11,Zero Mechanical Sweeping machine is working from last 7 days due to breakage. Only 4 tractor trolleys are working and doing manual sweeping.
-17.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,12.09.2026,,12
-17.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,13.09.2026,,10
-17.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,14.09.2026,,12
-17.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,15.09.2026,,11
-17.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,16.09.2026,,12
-17.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,17.09.2026,,15
-17.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Total (7 Days),1344,83
-17.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-17.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Road sweeping machine,4,2,2
-17.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,water tanker,4,2,2
-17.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Tractor trolley,4,4,0
-17.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,litter picker,4,0,4
-17.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-17.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,11.09.2026,175,169
-17.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,12.09.2026,175,193
-17.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,13.09.2026,175,160
-17.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,14.09.2026,175,219
-17.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,15.09.2026,175,0,week off
-17.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,16.09.2026,175,227
-17.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,17.09.2026,175,174
-17.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Total,1050,1142
-17.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-17.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Mechanical sweeping machine,4,4
-17.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Road washer (1 Water Jetting + 1 Road Washer working),4,2
-17.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Tractor trolley,8,6
-17.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Litter picker,12,12
-17.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Water Tanker,8,6
-17.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Bush Cutter,20,20
-17.09.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,09.09.2026,17.09.2026,Remarks
-17.09.2026,Patiala,Status,ISWM 60 Wards,B2B Collection from Waste Generators,"1,09,000",90% - 95% Covered,,- Collection by concessionaire in all 12 slum areas / / - D2D collection in 11 out of 17 market areas commenced in past week.
-17.09.2026,Patiala,Status,ISWM 60 Wards,Daily Wards Collection,60,60,60
-17.09.2026,Patiala,Status,ISWM 60 Wards,B2B Collection by Rehri,545,519,519
-17.09.2026,Patiala,Status,ISWM 60 Wards,Supervisors,55,60,60,All mapped.
-17.09.2026,Patiala,Status,ISWM 60 Wards,Mini Tipper Vehicles (Primary),166,"MC -52, Conc: 40",,All vehicles deployed.
-17.09.2026,Patiala,Status,ISWM 60 Wards,Secondary Collection Vehicles,,MC-17 (out of 15); Conc: 5
-17.09.2026,Patiala,Status,ISWM 60 Wards,Patrol Teams,2,7,7,GVP collection vehicles are working as PATs.
-17.09.2026,Patiala,Status,ISWM 60 Wards,Rapid Action Teams,3,2,2
-17.09.2026,Patiala,Status,ISWM 60 Wards,QR Code/NFC Installation,"1,09,000","12,000","12,000",No progress since 26 July 2026
-17.09.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,09.09.2026,17.09.2026,Remarks
-17.09.2026,Patiala,Status,ISWM 60 Wards,Daily Waste Collected (in TDP),173,0,80-85,"9,138.46 MT of waste processed so far. / 12,039.90 MT yet to be processed. / Total 820.97 MT of waste is lifted in past week."
-17.09.2026,Patiala,Status,ISWM 60 Wards,Garbage Vulnerable Points,,88/176,135-140/176,176 GVPs geo-tagged. / 135-140 GVPs are touched regularly. / 8 GVPs eliminated (2 eliminated in last week) / 7 GVPs eliminated but 7 days are yet to be completed to confirm elimination.
-17.09.2026,Patiala,Status,ISWM 60 Wards,Secondary Garbage Points Available,,"17 (4 compactor sites, 7 bin sites)","17 (4 compactor sites, 7 bin sites)",View cutters installed at 15 points out of 17. / All secondary points are cleaned regularly. / CCTVs are installed at 13 points out of 17
-17.09.2026,Patiala,Status,ISWM 60 Wards,Drain Silt & Road Sweeping Waste Col.,Operational
-17.09.2026,Patiala,Status,ISWM 60 Wards,Command Centre- Complaint Redressal,Operational
-17.09.2026,Patiala,Points,,Patiala- 1,1,Samania Gate,100% (All days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,2,Arya Samaj,84% (5 out of 6 days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,3,23 No. Phatak,84% (5 out of 6 days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,4,Model Town,67% (4 out of 6 days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,5,Old Bus Stand Flyover,100% (All days cleared)
-17.09.2026,Patiala,Points,,Patiala- 2,6,DCW,100% (All days cleared)
-17.09.2026,Patiala,Points,,Patiala- 2,7,Focal Point,100% (All days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,8,Anardana Chowk,100% (All days cleared)
-17.09.2026,Patiala,Points,,Patiala- 2,9,MRF Center Focal Point,100% (All days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,10,Kirpal Dairy,100% (All days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,11,Old Sabzi Mandi,100% (All days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,12,Lahori Gate,84% (5 out of 6 days cleared)
-17.09.2026,Patiala,Points,,Patiala- 2,13,Sirhind Road Bypass,84% (5 out of 6 days cleared)
-17.09.2026,Patiala,Points,,Patiala- 2,14,Gurbaksh Colony,67% (4 out of 6 days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,15,Rehdi Market,84% (5 out of 6 days cleared)
-17.09.2026,Patiala,Points,,Patiala- 1,16,Modi Mandir,67% (4 out of 6 days cleared)
-17.09.2026,Patiala,Points,,Patiala-2,17,Pathhar Park (Transfer Station),Transfer Station
-17.09.2026,Patiala,Secondary Points,,Date,09.09.2026,10.09.2026,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026
-17.09.2026,Patiala,Secondary Points,,Waste In,NA,NA,NA,NA,SUNDAY,NA,NA,NA,NA
-17.09.2026,Patiala,Secondary Points,,Waste Out,NA,NA,NA,NA,,NA,NA,NA,NA
-17.09.2026,Patiala,Secondary Points,,Balance Waste,NA,NA,NA,NA,,NA,NA,NA,NA
-17.09.2026,Patiala,GVP,,Date,09.09.2026,10.09.2026,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026
-17.09.2026,Patiala,GVP,,Total,170,170,170,170,SUNDAY,170,170,170,170
-17.09.2026,Patiala,GVP,,Clear,103,90,133,120,,126,135,159,155
-17.09.2026,Patiala,GVP,,Not Clear,67,80,37,50,,44,35,11,15
-17.09.2026,Patiala,Processing Plant,,Date,09.09.2026,10.09.2026,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026
-17.09.2026,Patiala,Processing Plant,,Waste In,51.34,38.38,122.90,95.15,20.93,84.81,100.44,124.03,138.34
-17.09.2026,Patiala,Processing Plant,,Waste Out,86.45,100.12,0,30.30,275.75,0,62.57,111.37,154.41
-17.09.2026,Patiala,Processing Plant,,Balance Waste,"12,049","11,987.71","12,110.61","12,175.45","11,920.63","12,005.44","12,043.31","12,055.97","12,039.90"
-17.09.2026,Patiala,Patrol Teams,,Date,09.09.2026,10.09.2026,11.09.2026,12.09.2026,13.09.2026,14.09.2026,15.09.2026,16.09.2026,17.09.2026
-17.09.2026,Patiala,Patrol Teams,,Total Teams,NA,NA,NA,NA,SUNDAY,NA,NA,NA,NA
-17.09.2026,Patiala,Patrol Teams,,Working,NA,NA,NA,NA,,NA,NA,NA,NA
-17.09.2026,Patiala,Patrol Teams,,Teams on Strike,NA,NA,NA,NA,,NA,NA,NA,NA
-17.09.2026,Patiala,Patrol Teams,,Load Collected,NA,NA,NA,NA,,NA,NA,NA,NA
-17.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-17.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Road Sweeper / Mechanical Sweeper,5,NA,Terminated
-17.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Road Washer,5,NA,-do-
-17.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Vacuum Leaf / Litter Picker,5,NA,-do-
-17.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-17.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),11.09.2026,NA,NA,Terminated
-17.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),12.09.2026,NA,NA,-do-
-17.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),13.09.2026,NA,NA,-do-
-17.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),14.09.2026,NA,NA,-do-
-17.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),15.09.2026,NA,NA,-do-
-17.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),16.09.2026,NA,NA,-do-
-17.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),17.09.2026,NA,NA,-do-
-17.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),Total,—-,—-,-do-
-24.09.2026,Mohali,Status,D2D Collection,Parameter,Required by RFP,17.09.2026,24.09.2026,Notes/Remarks
-24.09.2026,Mohali,Status,D2D Collection,B2B Collection / -Waste Generators,"70,000",95%
-24.09.2026,Mohali,Status,D2D Collection,Daily Wards Collection,50,50
-24.09.2026,Mohali,Status,D2D Collection,B2B Collection / (Rehri) Vehicles,,466
-24.09.2026,Mohali,Status,D2D Collection,Mini Tipper Vehicles / (Primary),Con: 35; MC: 25,Con: 27; MC 23
-24.09.2026,Mohali,Status,D2D Collection,Secondary Collection Vehicles,,30
-24.09.2026,Mohali,Status,D2D Collection,Waste Collectors
-24.09.2026,Mohali,Status,D2D Collection,Supervisors,18,18
-24.09.2026,Mohali,Status,D2D Collection,Patrol Teams,4,4
-24.09.2026,Mohali,Status,D2D Collection,Daily Waste Collected (in TPD),100,160-195
-24.09.2026,Mohali,Status,D2D Collection,GVPs,0,53/159
-24.09.2026,Mohali,Status,D2D Collection,Secondary Garbage Points,,,,"• As per report of Area Sanitary Inspectors, / 711 ton waste remains at RMC Points."
-24.09.2026,Mohali,Status,D2D Collection,Waste Collection- / Road Sweeping & Drain Silt,,,,• Sweeping Collection Daily / • Monitored Daily
-24.09.2026,Mohali,Status,D2D Collection,Command Centre- / Complaint Redressal,5 IVR / System Helplines,2 IVR System Helplines Operational
-24.09.2026,Mohali,Secondary Points,,Waste / Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026,Total
-24.09.2026,Mohali,Secondary Points,,In Waste,198,199,216,SUNDAY,228,220,180,168,1409
-24.09.2026,Mohali,Secondary Points,,Out Waste,202,152,155,,235,257,219,191,1411
-24.09.2026,Mohali,Secondary Points,,Balance Waste,689,736,792,,788,689,734,711,5139
-24.09.2026,Mohali,GVP,,GVPs Cleared,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026,Total
-24.09.2026,Mohali,GVP,,Total,53,53,53,SUNDAY,53,53,53,53
-24.09.2026,Mohali,GVP,,Clear,16,14,15,,12,22,23,23
-24.09.2026,Mohali,GVP,,Not Clear,37,39,38,,41,31,30,30
-24.09.2026,Mohali,Processing Plant,Jagatpura Plant,Waste Tracking,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026,Total
-24.09.2026,Mohali,Processing Plant,Jagatpura Plant,In Waste,106,231,252,SUNDAY,472,276,254,293,1778
-24.09.2026,Mohali,Processing Plant,Jagatpura Plant,Out Waste,80,0,42,,60,350,337,50,839
-24.09.2026,Mohali,Processing Plant,Jagatpura Plant,Balance Waste,9909,10140,10350,,10762,10688,10605,10848
-24.09.2026,Mohali,Processing Plant,Shahimajra Plant,Waste Tracking,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026,Total
-24.09.2026,Mohali,Processing Plant,Shahimajra Plant,In Waste,0,28,20,SUNDAY,28,24,56,84,240
-24.09.2026,Mohali,Processing Plant,Shahimajra Plant,Out Waste,Nil,0,0,,0,0,0,0,0
-24.09.2026,Mohali,Processing Plant,Shahimajra Plant,Balance Waste,2146,2174,2194,,2222,2246,2302,2386
-24.09.2026,Mohali,Patrol Teams,,Working Status,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Mohali,Patrol Teams,,Total Teams,4,4,4,SUNDAY,4,4,4,4
-24.09.2026,Mohali,Patrol Teams,,Teams Working,0,0,0,,0,0,0,4
-24.09.2026,Mohali,Patrol Teams,,Teams on Strike,0,0,0,,0,0,0,0
-24.09.2026,Mohali,Patrol Teams,,Load Collected,Nil,Nil,Nil,,Nil,Nil,Nil,2.31 Ton
-24.09.2026,Mohali,Points,,Zone No.,No. of RMC,Location of RMC Point,Balance Waste at RMC / (Remaining Backlog - Tonnage)
-24.09.2026,Mohali,Points,,1,1,Phase-6,71 Ton
-24.09.2026,Mohali,Points,,1,2,Pind Mohali Phase-1,62 Ton
-24.09.2026,Mohali,Points,,1,3,Sec-57,77 Ton
-24.09.2026,Mohali,Points,,1,5,Industrial Area Ph-8,93 Ton
-24.09.2026,Mohali,Points,,2,6,Phase-3A,52 Ton
-24.09.2026,Mohali,Points,,2,7,"Sec-69, Near Gurukul School",43 Ton
-24.09.2026,Mohali,Points,,2,8,Mataur Sec-71,40 Ton
-24.09.2026,Mohali,Points,,3,9,"Ph-9, Near H.P.",95 Ton
-24.09.2026,Mohali,Points,,3,10,"Ph-10, Manav Mangal School",45 Ton
-24.09.2026,Mohali,Points,,3,11,"Ph-11, Near Bab White House",60 Ton
-24.09.2026,Mohali,Points,,3,12,"sec-67, City Park",41 Ton
-24.09.2026,Mohali,Points,,4,13,Sector 80 near Mohali Firni,15 Ton
-24.09.2026,Mohali,Points,,4,14,"Sec-77, Opp. Homeland",17 Ton
-24.09.2026,Mohali,Points,,Total,,,711 Ton
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,Date,Targeted (KMs),Achieved (KMs),Shortfall (KMs),Remarks / Reasons for Shortfall
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,17.09.2026 (Thursday),145.48,138.4,7.08,-
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,18.09.2026 (Friday),138.2,184.4
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,19.09.2026 (Saturday),145.48,157.2
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,20.09.2026,SUNDAY
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,21.09.2026 (Monday),138.2,128.6
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,22.09.2026 (Tuesday),145.48,108.6
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,23.09.2026 (Wednesday),138.2,183.3
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,24.09.2026 (Thursday),145.48,163
-24.09.2026,Mohali,Sweeping - Main Roads,Main Roads,Total
-24.09.2026,Mohali,Machines - Main Roads,Main Roads,MECHANICAL SWEEPING / MACHINES,As per RFP,Deployed,Details of Deployed Machines,Pending Deployment Timeline / (if any)
-24.09.2026,Mohali,Machines - Main Roads,Main Roads,,4,4
-24.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Machines,As per RFP,Deployed,Pending Deployment
-24.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Road Sweeping,2,2,0
-24.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Litter Picker,2,2,0
-24.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Tractor Trolley,4,4,0
-24.09.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Water Washer,2,2,0
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Datev,Targeted (KMs),Achieved (KMs),Remarks
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),17.09.2026 (Thursday),60,59.43
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),18.09.2026 (Friday),60,61.50
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),19.09.2026 (Saturday),60,58.8
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),20.09.2026 (Sunday),-,-
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),21.09.2026 (Monday),60,56.28
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),22.09.2026 (Tuesday),60,64.16
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),23.09.2026 (Wednesday),60,64.64
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),24.09.2026 (Thursday),60,65.84
-24.09.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Total,420,430.65,"Third machine received on 24/9/2026, routes finalised. Agency has been directed to install GPS. Will be fully functional soon. Thereafter per day 90 kms will be cleaned."
-24.09.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,17.09.2026,24.09.2026,Remarks
-24.09.2026,Patiala,Status,ISWM 60 Wards,B2B Collection from Waste Generators,"1,09,000",90% - 95% Covered,,- Collection by concessionaire in all 12 slum areas. / / - D2D collection in 13 out of 17 market areas commenced. (2 added in last week)
-24.09.2026,Patiala,Status,ISWM 60 Wards,Daily Wards Collection,60,60,60
-24.09.2026,Patiala,Status,ISWM 60 Wards,B2B Collection by Rehri,545,519,519
-24.09.2026,Patiala,Status,ISWM 60 Wards,Supervisors,55,60,60,All mapped.
-24.09.2026,Patiala,Status,ISWM 60 Wards,Mini Tipper Vehicles (Primary),166,"MC -52, Conc: 40",,All vehicles deployed.
-24.09.2026,Patiala,Status,ISWM 60 Wards,Secondary Collection Vehicles,,MC-17 (out of 15); Conc: 5
-24.09.2026,Patiala,Status,ISWM 60 Wards,Patrol Teams,2,7,,GVP collection vehicles are working as PATs.
-24.09.2026,Patiala,Status,ISWM 60 Wards,Rapid Action Teams,3,2,2,All RATs working.
-24.09.2026,Patiala,Status,ISWM 60 Wards,QR Code/NFC Installation,"1,09,000","12,000","12,000",No progress since 26 July 2026
-24.09.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,17.09.2026,24.09.2026,Remarks
-24.09.2026,Patiala,Status,ISWM 60 Wards,Daily Waste Collected (in TDP),173,80-85,170-175,"11,060.33 MT of waste processed so far. / 11,329.17 MT yet to be processed. / Total 2,076.30 MT of waste is lifted in past week."
-24.09.2026,Patiala,Status,ISWM 60 Wards,Garbage Vulnerable Points,0,135-140/176,150-155/176,176 GVPs geo-tagged. / 150-155 GVPs are touched regularly. / 12 GVPs eliminated (4 eliminated in last week) / Now 164 GVPs are left.
-24.09.2026,Patiala,Status,ISWM 60 Wards,Secondary Garbage Points Available,0,"17 (4 compactor sites, 7 bin sites)","17 (4 compactor sites, 7 bin sites)",View cutters installed at 15 points out of 17. / All secondary points are cleaned regularly. / CCTVs are installed at 14 points out of 17. / CCTVs installation at 2 secondary points in process.
-24.09.2026,Patiala,Status,ISWM 60 Wards,Drain Silt & Road Sweeping Waste Col.,Operational
-24.09.2026,Patiala,Status,ISWM 60 Wards,Command Centre- Complaint Redressal,Operational
-24.09.2026,Patiala,Points,,Patiala- 1,1,Samania Gate,72% (5 out of 7 days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,2,Arya Samaj,85% (6 out of 7 days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,3,23 No. Phatak,85% (6 out of 7 days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,4,Model Town,100% (All days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,5,Old Bus Stand Flyover,85% (6 out of 7 days cleared)
-24.09.2026,Patiala,Points,,Patiala- 2,6,DCW,100% (All days cleared)
-24.09.2026,Patiala,Points,,Patiala- 2,7,Focal Point,100% (All days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,8,Anardana Chowk,100% (All days cleared)
-24.09.2026,Patiala,Points,,Patiala- 2,9,MRF Center Focal Point,85% (6 out of 7 days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,10,Kirpal Dairy,85% (6 out of 7 days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,11,Old Sabzi Mandi,100% (All days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,12,Lahori Gate,85% (6 out of 7 days cleared)
-24.09.2026,Patiala,Points,,Patiala- 2,13,Sirhind Road Bypass,100% (all days cleared)
-24.09.2026,Patiala,Points,,Patiala- 2,14,Gurbaksh Colony,28% (2 out of 7 days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,15,Rehdi Market,57% (4 out of 7 days cleared)
-24.09.2026,Patiala,Points,,Patiala- 1,16,Modi Mandir,100% (all days cleared)
-24.09.2026,Patiala,Points,,Patiala-2,17,Pathhar Park (Transfer Station),Transfer Station
-24.09.2026,Patiala,Secondary Points,,Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Patiala,Secondary Points,,Waste In,NA,NA,NA,SUNDAY,NA,NA,NA,NA
-24.09.2026,Patiala,Secondary Points,,Waste Out,NA,NA,NA,,NA,NA,NA,NA
-24.09.2026,Patiala,Secondary Points,,Balance Waste,NA,NA,NA,,NA,NA,NA,NA
-24.09.2026,Patiala,GVP,,Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Patiala,GVP,,Total,164,164,164,SUNDAY,164,164,164,164
-24.09.2026,Patiala,GVP,,Clear,155,154,118,,109,122,158,156
-24.09.2026,Patiala,GVP,,Not Clear,09,10,46,,55,42,06,08
-24.09.2026,Patiala,Processing Plant,,Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Patiala,Processing Plant,,Waste In,138.34,147.41,172.82,145.69,204.78,179.49,174.57,191.39
-24.09.2026,Patiala,Processing Plant,,Waste Out,154.41,241.25,57.395,403.33,204.41,520.65,172.02,322.83
-24.09.2026,Patiala,Processing Plant,,Balance Waste,"12,039.89","11,946.05","12,061.47","11,803.84","11,804.21","11,458.05","11,460.61","11,329.17"
-24.09.2026,Patiala,Patrol Teams,,Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Patiala,Patrol Teams,,Total Teams,NA,NA,NA,SUNDAY,NA,NA,NA,NA
-24.09.2026,Patiala,Patrol Teams,,Working,NA,NA,NA,,NA,NA,NA,NA
-24.09.2026,Patiala,Patrol Teams,,Teams on Strike,NA,NA,NA,,NA,NA,NA,NA
-24.09.2026,Patiala,Patrol Teams,,Load Collected,NA,NA,NA,,NA,NA,NA,NA
-24.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-24.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Road Sweeper / Mechanical Sweeper,5,NA,Termination under process
-24.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Road Washer,5,NA,Termination under process
-24.09.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Vacuum Leaf / Litter Picker,5,NA,Termination under process
-24.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-24.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),17.09.2026 (Thursday),NA,-,-
-24.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),18.09.2026 (Friday),NA,-,-
-24.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),19.09.2026 (Saturday),NA,-,-
-24.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),20.09.2026,NA,-,-
-24.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),21.09.2026 (Monday),NA,-,-
-24.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),22.09.2026 (Tuesday),NA,-,-
-24.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),23.09.2026 (Wednesday),NA,-,-
-24.09.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),Total,—-,-,-
-24.09.2026,Amritsar,Status,41 Wards,Parameter,Required / (as per norms),09.9.2026,17.9.2026,24.9.2026,Remarks / Action Plan with Timeline
-24.09.2026,Amritsar,Status,41 Wards,B2B Collection (Total No. / % covered),"337,289",85 %,,,"Scheduled shift: 282,366 units covered; In Subsequent shifts: 54,923 units (8,548 residential + 46,375 commercial); Commercial establishments are serviced in afternoon/evening hours by design; Single-shift gap: Additional fleet required to cover 54,923 units in one scheduled shift."
-24.09.2026,Amritsar,Status,41 Wards,Daily Wards Collection (No. of wards),85 / 5,82 / 5,,,"QR monitoring covers ~50–60% of field ops; rickshaw/trolley tracked via Beat Supervisor, Gate Passes & Weighbridge records. No additional requirement."
-24.09.2026,Amritsar,Status,41 Wards,B2B Rehri (No.),500,425,425,425,Additional requirement: 75 Rickshaws. Capacity 200 units/shift; deployed in narrow lanes.
-24.09.2026,Amritsar,Status,41 Wards,B2B Mini Tipper Vehicles,256,244,249,249,Additional requirement: 24 expected by 20-9-2026
-24.09.2026,Amritsar,Status,41 Wards,B2B Trolley,93,93
-24.09.2026,Amritsar,Status,41 Wards,Secondary Collection Vehicles (MC / Conc.),Same as primary fleet,24 Big Tippers / + 93 Trolleys
-24.09.2026,Amritsar,Status,41 Wards,Waste Collectors (1 per 200 generators),"1,687",1575,,1695
-24.09.2026,Amritsar,Status,41 Wards,Supervisors (1/200 generators or 1/10 workers),177,162,162
-24.09.2026,Amritsar,Status,41 Wards,Parameter,Required / (as per norms),09.9.2026,17.9.2026,24.9.2026,Remarks / Action Plan with Timeline
-24.09.2026,Amritsar,Status,41 Wards,Patrol Teams / Patrolling Vehicles (Two 8-hr Shifts),16,10,,,As required
-24.09.2026,Amritsar,Status,41 Wards,"Rapid Action Teams (RAT) (Vehicles, Manpower & Shifts)",Min. 1 dedicated team,5,,,"Deployed for emergency sanitation, complaint response & special events. No additional requirement."
-24.09.2026,Amritsar,Status,41 Wards,Daily Waste Collected (in TPD),T1: 300 ±20% / T2: 274,710 MT/day,,,Existing generation rates require repeated transportation & processing throughout the day.
-24.09.2026,Amritsar,Status,41 Wards,Daily Waste Processed (in TPD),—,—,—
-24.09.2026,Amritsar,Status,41 Wards,Garbage Vulnerable Points (GVPs),Zero; visibly clean city within 15 days of LoI.,28 (and 200 to 250 Open Spots),28 (and 200 to 250 Open Spots)
-24.09.2026,Amritsar,Status,41 Wards,Secondary Garbage Points / RMCs Available,Vendor to establish & maintain / MCA to provide/facilitate suitable land,4 operational,,,Ranjit Avenue - / Jahajgarh / Naraingarh / Hall Gate
-24.09.2026,Amritsar,Status,41 Wards,Command Centre – Complaint Redressal (IVR / Helpline),"Command Centre - Room No.226, MC Office. Toll Free No. 1800-203-5850",,,,Functional
-24.09.2026,Amritsar,Status,44 Wards — North,Parameter,Required / (as per norms),24.09.2026,Remarks / Action Plan with Timeline
-24.09.2026,Amritsar,Status,44 Wards — North,B2B Collection (Total No. / % covered),68000,13475,Commercial -Survey Under progress; Residential - Survey Under progress
-24.09.2026,Amritsar,Status,44 Wards — North,Daily Wards Collection (No. of wards),13,4,"Ward No. 1,2,3,82,85 [4 Complete (100%)]"
-24.09.2026,Amritsar,Status,44 Wards — North,B2B Rehri (No.),50,33,Balance by 30-9-2026
-24.09.2026,Amritsar,Status,44 Wards — North,B2B Mini Tipper Vehicles,70,28,"6 by 30-9-2026,6 by 7-10-2026"
-24.09.2026,Amritsar,Status,44 Wards — North,B2B Trolley,18,6,100% by 30-9-2026
-24.09.2026,Amritsar,Status,44 Wards — North,Secondary Collection Vehicles (MC / Conc.),06,4,100% by 30-9-2026
-24.09.2026,Amritsar,Status,44 Wards — North,Waste Collectors (1 per 200 generators),340,87,100% by 30.09.2026
-24.09.2026,Amritsar,Status,44 Wards — North,Supervisors (1/200 generators or 1/10 workers),34,12,24 surveyors more to hire
-24.09.2026,Amritsar,Status,44 Wards — North,Patrol Teams / Patrolling Vehicles (Two 8-hr Shifts),04,1,03 by 30.09.2026
-24.09.2026,Amritsar,Status,44 Wards — North,"Rapid Action Teams (RAT) (Vehicles, Manpower & Shifts)",01,0,01 by 30.09.2026
-24.09.2026,Amritsar,Secondary Points,,Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Amritsar,Secondary Points,,Waste In,cleaned daily
-24.09.2026,Amritsar,Secondary Points,,Waste Out
-24.09.2026,Amritsar,Secondary Points,,Balance Waste
-24.09.2026,Amritsar,GVP,,Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Amritsar,GVP,,Total,cleaned daily
-24.09.2026,Amritsar,GVP,,Clear
-24.09.2026,Amritsar,GVP,,Not Clear
-24.09.2026,Amritsar,Processing Plant,,Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Amritsar,Processing Plant,,Waste In
-24.09.2026,Amritsar,Processing Plant,,Waste Out
-24.09.2026,Amritsar,Processing Plant,,Balance Waste
-24.09.2026,Amritsar,Processing Plant,,Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Amritsar,Processing Plant,,Waste In
-24.09.2026,Amritsar,Processing Plant,,Waste Out
-24.09.2026,Amritsar,Processing Plant,,Balance Waste
-24.09.2026,Amritsar,Patrol Teams,,Date,17.09.2026,18.09.2026,19.09.2026,20.09.2026,21.09.2026,22.09.2026,23.09.2026,24.09.2026
-24.09.2026,Amritsar,Patrol Teams,,Total Teams,10,10,10,10,10,10,10,10
-24.09.2026,Amritsar,Patrol Teams,,Working,8,8,8,8,9,9,9,9
-24.09.2026,Amritsar,Patrol Teams,,Teams on Strike,2(breakdown),2(breakdown),2(breakdown),2(breakdown),1(breakdown),1(breakdown),1(breakdown),1(breakdown)
-24.09.2026,Amritsar,Patrol Teams,,Load Collected,52250 kg,52600 kg,52400 kg,62400 kg,62800 kg,63000 kg,63000 kg,62900 kg
-24.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-24.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,17.09.2026 (Thursday),192 Kms Daily,15,2 mechanical sweeping machines are still breakdown. work is done manually on the routes of breakdown machines.
-24.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,18.09.2026 (Friday),,48
-24.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,19.09.2026 (Saturday),,47
-24.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,20.09.2026,,0(week off)
-24.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,21.09.2026 (Monday),,50
-24.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,22.09.2026 (Tuesday),,48
-24.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,23.09.2026 (Wednesday),,49
-24.09.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Total (7 Days),1344,257
-24.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-24.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Road sweeping machine,4,2,2
-24.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,water tanker,4,1,3
-24.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,Tractor trolley,4,4,0
-24.09.2026,Amritsar,Machines - Main Roads,Earlier Contract,litter picker,4,0,4
-24.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-24.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,17.09.2026 (Thursday),175,174
-24.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,18.09.2026 (Friday),175,175
-24.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,19.09.2026 (Saturday),175,175
-24.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,20.09.2026,175,175
-24.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,21.09.2026 (Monday),175,175
-24.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,22.09.2026 (Tuesday),175,0,week off
-24.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,23.09.2026 (Wednesday),175,175
-24.09.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Total,1050,1049
-24.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-24.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Mechanical sweeping machine,4,4
-24.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Road washer (1 Water Jetting + 1 Road Washer working),4,2
-24.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Tractor trolley,8,6
-24.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Litter picker,12,12
-24.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Water Tanker,8,6
-24.09.2026,Amritsar,Machines - Internal Roads,Two Packages,Bush Cutter,20,20
-24.09.2026,Amritsar,Sweeping - Internal Roads,North,Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-24.09.2026,Amritsar,Sweeping - Internal Roads,North,17.09.2026 (Thursday)
-24.09.2026,Amritsar,Sweeping - Internal Roads,North,18.09.2026 (Friday)
-24.09.2026,Amritsar,Sweeping - Internal Roads,North,19.09.2026 (Saturday)
-24.09.2026,Amritsar,Sweeping - Internal Roads,North,20.09.2026
-24.09.2026,Amritsar,Sweeping - Internal Roads,North,21.09.2026 (Monday),108,46
-24.09.2026,Amritsar,Sweeping - Internal Roads,North,22.09.2026 (Tuesday),108,46
-24.09.2026,Amritsar,Sweeping - Internal Roads,North,23.09.2026 (Wednesday),108,92
-24.09.2026,Amritsar,Sweeping - Internal Roads,North,Total,216,138
-24.09.2026,Amritsar,Machines - Internal Roads,North,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-24.09.2026,Amritsar,Machines - Internal Roads,North,Mechanical sweeping machine,2,1
-24.09.2026,Amritsar,Machines - Internal Roads,North,Road washer (1 Water Jetting + 1 Road Washer working),2,2
-24.09.2026,Amritsar,Machines - Internal Roads,North,Tractor trolley,2,2
-24.09.2026,Amritsar,Machines - Internal Roads,North,Litter picker,2,2
-24.09.2026,Amritsar,Machines - Internal Roads,North,Water Tanker,-,-
-24.09.2026,Amritsar,Machines - Internal Roads,North,Bush Cutter,10,10
-09.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Machines,As per RFP,Deployed,Pending Deployment
-09.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Road Sweeping,2,3,0
-09.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Litter Picker,2,2,0
-09.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Tractor Trolley,4,4,0
-09.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Water Washer,2,2,0
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Datev,Targeted (KMs),Achieved (KMs),Remarks
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),01.10.26,60KM,61.35KM
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),02.10.26,60KM,64.59KM
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),03.10.26,60KM,64.03KM
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),04.10.26,-,-,SUNDAY OFF
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),05.10.26,90KM,91.94KM
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),06.10.26,90KM,91.33KM
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),07.10.26,90KM,92.08KM
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),08.10.26,90KM,91.92KM
-09.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Total,540KM,557.24KM
-09.10.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,24.09.26,08.10.26,Remarks
-09.10.2026,Patiala,Status,ISWM 60 Wards,B2B Collection from Waste Generators,"1,09,000",90% - 95% Covered,,- Collection by concessionaire in all 12 slum areas. / / - D2D collection in all 17 market areas commenced. (4 added)
-09.10.2026,Patiala,Status,ISWM 60 Wards,Daily Wards Collection,60,60,60
-09.10.2026,Patiala,Status,ISWM 60 Wards,B2B Collection by Rehri,545,519,519
-09.10.2026,Patiala,Status,ISWM 60 Wards,Supervisors,55,60,60,All mapped.
-09.10.2026,Patiala,Status,ISWM 60 Wards,Mini Tipper Vehicles (Primary),166,"MC -52, Conc: 40",,All vehicles deployed.
-09.10.2026,Patiala,Status,ISWM 60 Wards,Secondary Collection Vehicles,,MC-17 (out of 15); Conc: 5
-09.10.2026,Patiala,Status,ISWM 60 Wards,Patrol Teams,2,7,,GVP collection vehicles are working as PATs.
-09.10.2026,Patiala,Status,ISWM 60 Wards,Rapid Action Teams,3,2,2,All RATs working.
-09.10.2026,Patiala,Status,ISWM 60 Wards,QR Code/NFC Installation,"1,09,000","12,000","12,000",No progress since 26 July 2026
-09.10.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,24.09.26,08.10.26,Remarks
-09.10.2026,Patiala,Status,ISWM 60 Wards,Daily Waste Collected (in TDP),173,170-175,125-130,"12,280.64 MT of waste processed so far. / 11,837.90 MT yet to be processed. / Total 1,220.28 MT of waste is lifted in last 14 days. / Total 398.32 MT of waste is lifted in last 8 days."
-09.10.2026,Patiala,Status,ISWM 60 Wards,Garbage Vulnerable Points,0,150-155/175,140/175,175 GVPs geo-tagged. / 150-155 GVPs are touched regularly. / 12 GVPs eliminated / Now 163 GVPs are left.
-09.10.2026,Patiala,Status,ISWM 60 Wards,Secondary Garbage Points Available,0,"17 (4 compactor sites, 7 bin sites)","17 (4 compactor sites, 7 bin sites)",View cutters installed at 15 points out of 17. / All secondary points are cleaned regularly. / CCTVs are installed at 14 points out of 17. / CCTVs installation at 2 secondary points in process.
-09.10.2026,Patiala,Status,ISWM 60 Wards,Drain Silt & Road Sweeping Waste Col.,Operational
-09.10.2026,Patiala,Status,ISWM 60 Wards,Command Centre- Complaint Redressal,Operational
-09.10.2026,Patiala,Points,,Patiala- 1,1,Samania Gate,90% (7 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,2,Arya Samaj,90% (7 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,3,23 No. Phatak,90% (7 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,4,Model Town,40% (3 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,5,Old Bus Stand Flyover,72% (5 out of 7 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 2,6,DCW,90% (7 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 2,7,Focal Point,90% (7 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,8,Anardana Chowk,63% (5 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 2,9,MRF Center Focal Point,75% (6 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,10,Kirpal Dairy,63% (5 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,11,Old Sabzi Mandi,75% (6 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,12,Lahori Gate,63% (5 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 2,13,Sirhind Road Bypass,75% (6 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 2,14,Gurbaksh Colony,90% (7 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,15,Rehdi Market,90% (7 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala- 1,16,Modi Mandir,75% (6 out of 8 days cleared)
-09.10.2026,Patiala,Points,,Patiala-2,17,Pathhar Park (Transfer Station),Transfer Station
-09.10.2026,Patiala,Secondary Points,,Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Patiala,Secondary Points,,Waste In,NA,NA,NA,SUNDAY,NA,NA,NA,NA
-09.10.2026,Patiala,Secondary Points,,Waste Out,NA,NA,NA,,NA,NA,NA,NA
-09.10.2026,Patiala,Secondary Points,,Balance Waste,NA,NA,NA,,NA,NA,NA,NA
-09.10.2026,Patiala,GVP,,Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Patiala,GVP,,Total,163,163,163,SUNDAY,163,163,163,163
-09.10.2026,Patiala,GVP,,Clear,161,148,160,,158,139,139,05
-09.10.2026,Patiala,GVP,,Not Clear,02,15,03,,05,24,24,158
-09.10.2026,Patiala,Processing Plant,,Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Patiala,Processing Plant,,Waste In,119.29,143.26,153.66,49.18,128.42,138,124.78,26.99
-09.10.2026,Patiala,Processing Plant,,Waste Out,0,91.48,52.37,112.24,34.65,0,40.27,67.31
-09.10.2026,Patiala,Processing Plant,,Balance Waste,"11,471.94","11,523.72","11,625.01","11,561.95","11,655.72","11,793.72","11,878.22","11,837.90"
-09.10.2026,Patiala,Patrol Teams,,Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Patiala,Patrol Teams,,Total Teams,NA,NA,NA,SUNDAY,NA,NA,NA,NA
-09.10.2026,Patiala,Patrol Teams,,Working,NA,NA,NA,,NA,NA,NA,NA
-09.10.2026,Patiala,Patrol Teams,,Teams on Strike,NA,NA,NA,,NA,NA,NA,NA
-09.10.2026,Patiala,Patrol Teams,,Load Collected,NA,NA,NA,,NA,NA,NA,NA
-09.10.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-09.10.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Road Sweeper / Mechanical Sweeper,5,NA,Terminated
-09.10.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Road Washer,5,NA,Terminated
-09.10.2026,Patiala,Machines - Internal Roads,Internal Roads (600 km),Vacuum Leaf / Litter Picker,5,NA,Terminated
-09.10.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-09.10.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),01.10.26,NA,-,-
-09.10.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),02.10.26,NA,-,-
-09.10.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),03.10.26,NA,-,-
-09.10.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),04.10.26,NA,-,-
-09.10.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),05.10.26,NA,-,-
-09.10.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),06.10.26,NA,-,-
-09.10.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),07.10.26,NA,-,-
-09.10.2026,Patiala,Sweeping - Internal Roads,Internal Roads (600 km),Total,—-,-,-
-09.10.2026,Amritsar,Status,41 Wards,Parameter,Required / (as per norms),17.09.26,24.09.26,08.10.26,Remarks / Action Plan with Timeline
-09.10.2026,Amritsar,Status,41 Wards,B2B Collection (Total No. / % covered),"337,289",85 %,,,"Scheduled shift: 282,366 units covered; In Subsequent shifts: 54,923 units (8,548 residential + 46,375 commercial); Commercial establishments are serviced in afternoon/evening hours by design; Single-shift gap: Additional fleet required to cover 54,923 units in one scheduled shift."
-09.10.2026,Amritsar,Status,41 Wards,Daily Wards Collection (No. of wards),85 / 5,82 / 5,,,"QR monitoring covers ~50–60% of field ops; rickshaw/trolley tracked via Beat Supervisor, Gate Passes & Weighbridge records. No additional requirement."
-09.10.2026,Amritsar,Status,41 Wards,B2B Rehri (No.),500,425,425,425,Additional requirement: 75 Rickshaws. Capacity 200 units/shift; deployed in narrow lanes.
-09.10.2026,Amritsar,Status,41 Wards,B2B Mini Tipper Vehicles,256,244,249,249
-09.10.2026,Amritsar,Status,41 Wards,B2B Trolley,93,93
-09.10.2026,Amritsar,Status,41 Wards,Secondary Collection Vehicles (MC / Conc.),Same as primary fleet,24 Big Tippers / + 93 Trolleys
-09.10.2026,Amritsar,Status,41 Wards,Waste Collectors (1 per 200 generators),"1,687",1575,,1695
-09.10.2026,Amritsar,Status,41 Wards,Supervisors (1/200 generators or 1/10 workers),177,162,162
-09.10.2026,Amritsar,Status,41 Wards,Parameter,Required / (as per norms),17.09.26,24.09.26,08.10.26,Remarks / Action Plan with Timeline
-09.10.2026,Amritsar,Status,41 Wards,Patrol Teams / Patrolling Vehicles (Two 8-hr Shifts),16,10,,,As required
-09.10.2026,Amritsar,Status,41 Wards,"Rapid Action Teams (RAT) (Vehicles, Manpower & Shifts)",Min. 1 dedicated team,5,,,"Deployed for emergency sanitation, complaint response & special events. No additional requirement."
-09.10.2026,Amritsar,Status,41 Wards,Daily Waste Collected (in TPD),T1: 300 ±20% / T2: 274,710 MT/day,,,Existing generation rates require repeated transportation & processing throughout the day.
-09.10.2026,Amritsar,Status,41 Wards,Daily Waste Processed (in TPD),—,—,—
-09.10.2026,Amritsar,Status,41 Wards,Garbage Vulnerable Points (GVPs),Zero; visibly clean city within 15 days of LoI.,28 (and 200 to 250 Open Spots),28 (and 200 to 250 Open Spots)
-09.10.2026,Amritsar,Status,41 Wards,Secondary Garbage Points / RMCs Available,Vendor to establish & maintain / MCA to provide/facilitate suitable land,4 operational,,,Ranjit Avenue - / Jahajgarh / Naraingarh / Hall Gate
-09.10.2026,Amritsar,Status,41 Wards,Command Centre – Complaint Redressal (IVR / Helpline),"Command Centre - Room No.226, MC Office. Toll Free No. 1800-203-5850",,,,Functional
-09.10.2026,Amritsar,Status,44 Wards — North,Parameter,Required / (as per norms),08.10.26,Remarks / Action Plan with Timeline
-09.10.2026,Amritsar,Status,44 Wards — North,B2B Collection (Total No. / % covered),68000,22400,Commercial -Survey Under progress; Residential - Survey Under progress
-09.10.2026,Amritsar,Status,44 Wards — North,Daily Wards Collection (No. of wards),13,7,"Ward No. 1,2,3,82,85,80,79 [7 Complete (100%)]"
-09.10.2026,Amritsar,Status,44 Wards — North,B2B Rehri (No.),50,47,Balance by 15.10-2026
-09.10.2026,Amritsar,Status,44 Wards — North,B2B Mini Tipper Vehicles,70,42,2 more by 10.10.2026
-09.10.2026,Amritsar,Status,44 Wards — North,B2B Trolley,18,4,100% by 30-10-2026
-09.10.2026,Amritsar,Status,44 Wards — North,Secondary Collection Vehicles (MC / Conc.),06,4,100% by 30-10.-2026
-09.10.2026,Amritsar,Status,44 Wards — North,Waste Collectors (1 per 200 generators),340,178,100% by 30.10.2026
-09.10.2026,Amritsar,Status,44 Wards — North,Supervisors (1/200 generators or 1/10 workers),34,12,24 surveyors more to hire
-09.10.2026,Amritsar,Status,44 Wards — North,Patrol Teams / Patrolling Vehicles (Two 8-hr Shifts),04,1,03 by 30.10.2026
-09.10.2026,Amritsar,Status,44 Wards — North,"Rapid Action Teams (RAT) (Vehicles, Manpower & Shifts)",01,0,01 by 30.10.2026
-09.10.2026,Amritsar,Secondary Points,,Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Amritsar,Secondary Points,,Waste In
-09.10.2026,Amritsar,Secondary Points,,Waste Out
-09.10.2026,Amritsar,Secondary Points,,Balance Waste
-09.10.2026,Amritsar,GVP,,Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Amritsar,GVP,,Total,cleaned daily
-09.10.2026,Amritsar,GVP,,Clear
-09.10.2026,Amritsar,GVP,,Not Clear
-09.10.2026,Amritsar,Processing Plant,,Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Amritsar,Processing Plant,,Waste In
-09.10.2026,Amritsar,Processing Plant,,Waste Out
-09.10.2026,Amritsar,Processing Plant,,Balance Waste
-09.10.2026,Amritsar,Processing Plant,,Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Amritsar,Processing Plant,,Waste In
-09.10.2026,Amritsar,Processing Plant,,Waste Out
-09.10.2026,Amritsar,Processing Plant,,Balance Waste
-09.10.2026,Amritsar,Patrol Teams,,Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Amritsar,Patrol Teams,,Total Teams,10,10,10,10,10,10,10,10
-09.10.2026,Amritsar,Patrol Teams,,Working,8,8,8,8,9,9,9,9
-09.10.2026,Amritsar,Patrol Teams,,Teams on Strike,2(breakdown),2(breakdown),2(breakdown),2(breakdown),1(breakdown),1(breakdown),1(breakdown),1(breakdown)
-09.10.2026,Amritsar,Patrol Teams,,Load Collected,52250 kg,52600 kg,52400 kg,62400 kg,62800 kg,63000 kg,63000 kg,62900 kg
-09.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Datec,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-09.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,01.10.26,192 Kms Daily,26,Zero machinery is working from last 5 days..
-09.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,02.10.26,,28
-09.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,03.10.26,,0
-09.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,04.10.26,,0(week off)
-09.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,05.10.26,,0
-09.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,06.10.26,,0
-09.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,07.10.26,,0
-09.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Total (7 Days),1344,54
-09.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-09.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,Road sweeping machine,4,0,4
-09.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,water tanker,4,0,4
-09.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,Tractor trolley,4,0,4
-09.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,litter picker,4,0,4
-09.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-09.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,24.09.26 (Thursday),175,70,"As per the provisions of RFP, The total prescribed fleet of machinery and manpower has still not been deployed to the required level. Further the quality and performance of work being carried out by M/s Lion ASR pvt. ltd. is not up to the prescribed standards and is found to be unsatisfactory."
-09.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,02.10.26 (Friday),175,65
-09.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,03.10.26 (Saturday),175,63
-09.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,04.10.26,175,68
-09.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,05.10.26 (Monday),175,80
-09.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,06.10.26 (Tuesday),week off,0,week off
-09.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,07.10.26 (Wednesday),175,65
-09.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Total,1050
-09.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-09.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Mechanical sweeping machine,4,4
-09.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Road washer (1 Water Jetting + 1 Road Washer working),4,4
-09.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Tractor trolley,8,8
-09.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Litter picker,12,12
-09.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Water Tanker,8,3
-09.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Bush Cutter,20,20
-09.10.2026,Amritsar,Sweeping - Internal Roads,North,Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-09.10.2026,Amritsar,Sweeping - Internal Roads,North,01.10.26,108,46
-09.10.2026,Amritsar,Sweeping - Internal Roads,North,02.10.26,108,46
-09.10.2026,Amritsar,Sweeping - Internal Roads,North,03.10.26,108,46
-09.10.2026,Amritsar,Sweeping - Internal Roads,North,04.10.26,108,46
-09.10.2026,Amritsar,Sweeping - Internal Roads,North,05.10.26,108,46
-09.10.2026,Amritsar,Sweeping - Internal Roads,North,06.10.26,108,46
-09.10.2026,Amritsar,Sweeping - Internal Roads,North,07.10.26,108,92
-09.10.2026,Amritsar,Sweeping - Internal Roads,North,Total,216,138
-09.10.2026,Amritsar,Machines - Internal Roads,North,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-09.10.2026,Amritsar,Machines - Internal Roads,North,Mechanical sweeping machine,2,1
-09.10.2026,Amritsar,Machines - Internal Roads,North,Road washer (1 Water Jetting + 1 Road Washer working),2,2
-09.10.2026,Amritsar,Machines - Internal Roads,North,Tractor trolley,2,2
-09.10.2026,Amritsar,Machines - Internal Roads,North,Litter picker,2,2
-09.10.2026,Amritsar,Machines - Internal Roads,North,Water Tanker,-,1
-09.10.2026,Amritsar,Machines - Internal Roads,North,Bush Cutter,10,10
-09.10.2026,Mohali,Status,D2D Collection,Parameter,Required by RFP,24.09.26,08.10.26,Notes/Remarks
-09.10.2026,Mohali,Status,D2D Collection,B2B Collection / -Waste Generators,"70,000",95%
-09.10.2026,Mohali,Status,D2D Collection,Daily Wards Collection,50,50
-09.10.2026,Mohali,Status,D2D Collection,B2B Collection / (Rehri) Vehicles,,466
-09.10.2026,Mohali,Status,D2D Collection,Mini Tipper Vehicles / (Primary),Con: 35; MC: 25,Con: 27; MC 23
-09.10.2026,Mohali,Status,D2D Collection,Secondary Collection Vehicles,,30
-09.10.2026,Mohali,Status,D2D Collection,Waste Collectors
-09.10.2026,Mohali,Status,D2D Collection,Supervisors,18,18
-09.10.2026,Mohali,Status,D2D Collection,Patrol Teams,4,4,4,The company is not deploying the required 04 PAT teams on a daily basis as per the prescribed requirement.”
-09.10.2026,Mohali,Status,D2D Collection,Daily Waste Collected (in TPD),100,160-195
-09.10.2026,Mohali,Status,D2D Collection,GVPs,0,53/159,53/159,"Out of the total 53 GVP points, the company is clearing approx 35 GVP points on daily basis."
-09.10.2026,Mohali,Status,D2D Collection,Secondary Garbage Points,,,,"• As per report of Area Sanitary Inspectors, / 387 ton waste remains at RMC Points."
-09.10.2026,Mohali,Status,D2D Collection,Waste Collection- / Road Sweeping & Drain Silt,,,,• Sweeping Collection Daily / • Monitored Daily
-09.10.2026,Mohali,Status,D2D Collection,Command Centre- / Complaint Redressal,5 IVR / System Helplines,2 IVR System Helplines Operational
-09.10.2026,Mohali,Secondary Points,,Waste / Date,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26,Total
-09.10.2026,Mohali,Secondary Points,,In Waste,142,Holiday,220,SUNDAY,236,203,161,219,1181
-09.10.2026,Mohali,Secondary Points,,Out Waste,213,Holiday,228,,262,255,222,145,1325
-09.10.2026,Mohali,Secondary Points,,Balance Waste,559,Holiday,566,,540,478,427,461
-09.10.2026,Mohali,GVP,,GVPs Cleared,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26,Total
-09.10.2026,Mohali,GVP,,Total,53,Holiday,53,SUNDAY,53,53,53,53
-09.10.2026,Mohali,GVP,,Clear,43,Holiday,33,,12,31,34,29
-09.10.2026,Mohali,GVP,,Not Clear,10,Holiday,20,,41,22,19,24
-09.10.2026,Mohali,Processing Plant,Jagatpura Plant,Waste Tracking,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26,Total
-09.10.2026,Mohali,Processing Plant,Jagatpura Plant,In Waste,240,Holiday,201,SUNDAY,401,250,199,261,1552
-09.10.2026,Mohali,Processing Plant,Jagatpura Plant,Out Waste,240,Holiday,231,,284,422,448,459,2084
-09.10.2026,Mohali,Processing Plant,Jagatpura Plant,Balance Waste,11540,Holiday,11510,,11627,11455,11206,11008
-09.10.2026,Mohali,Processing Plant,Shahimajra Plant,Waste Tracking,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26,Total
-09.10.2026,Mohali,Processing Plant,Shahimajra Plant,In Waste,380,Holiday,13,SUNDAY,63,23,43,45,567
-09.10.2026,Mohali,Processing Plant,Shahimajra Plant,Out Waste,06,Holiday,28,,28,0,0,20,82
-09.10.2026,Mohali,Processing Plant,Shahimajra Plant,Balance Waste,2634,Holiday,2619,,2654,2677,2720,2745
-09.10.2026,Mohali,Patrol Teams,,Working Status,01.10.26,02.10.26,03.10.26,04.10.26,05.10.26,06.10.26,07.10.26,08.10.26
-09.10.2026,Mohali,Patrol Teams,,Total Teams,4,Holiday,4,SUNDAY,4,4,4,4
-09.10.2026,Mohali,Patrol Teams,,Teams Working,2,Holiday,2,,4,4,4,3
-09.10.2026,Mohali,Patrol Teams,,Teams on Strike,,Holiday
-09.10.2026,Mohali,Patrol Teams,,Load Collected,1.57 Ton,Holiday,1.96 Ton,,4.055 Ton,3.69 Ton,4.12 Ton,2.865 Ton
-09.10.2026,Mohali,Points,,Zone No.,No. of RMC,Location of RMC Point,Balance Waste at RMC / (Remaining Backlog - Tonnage)
-09.10.2026,Mohali,Points,,1,1,Phase-6,30
-09.10.2026,Mohali,Points,,1,2,Pind Mohali Phase-1,96
-09.10.2026,Mohali,Points,,1,3,Sec-57,20
-09.10.2026,Mohali,Points,,1,5,Industrial Area Ph-8,16
-09.10.2026,Mohali,Points,,2,6,Phase-3A,25
-09.10.2026,Mohali,Points,,2,7,"Sec-69, Near Gurukul School",10
-09.10.2026,Mohali,Points,,2,8,Mataur Sec-71,0
-09.10.2026,Mohali,Points,,3,9,"Ph-9, Near H.P.",20
-09.10.2026,Mohali,Points,,3,10,"Ph-10, Manav Mangal School",30
-09.10.2026,Mohali,Points,,3,11,"Ph-11, Near Bab White House",50
-09.10.2026,Mohali,Points,,3,12,"sec-67, City Park",40
-09.10.2026,Mohali,Points,,4,13,Sector 80 near Mohali Firni,46
-09.10.2026,Mohali,Points,,4,14,"Sec-77, Opp. Homeland",4
-09.10.2026,Mohali,Points,,Total,,,387
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,Date,Targeted (KMs),Achieved (KMs),Shortfall (KMs),Remarks / Reasons for Shortfall
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,01.10.26,135.48,163.6,,-
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,02.10.26,138.2,152.9
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,03.10.26,135.48,148.3
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,04.10.26,SUNDAY
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,05.10.26,138.2,180.6
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,06.10.26,135.48,155.6
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,07.10.26,138.2,181
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,08.10.26,135.48,157.40
-09.10.2026,Mohali,Sweeping - Main Roads,Main Roads,Total
-09.10.2026,Mohali,Machines - Main Roads,Main Roads,MECHANICAL SWEEPING / MACHINES,As per RFP,Deployed,Details of Deployed Machines,Pending Deployment Timeline / (if any)
-09.10.2026,Mohali,Machines - Main Roads,Main Roads,,4,4
-15.10.2026,Patiala,Patrol Teams,,Date,07.10.26,08.10.26,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Patiala,Patrol Teams,,Total Teams,NA,NA,NA,SUNDAY,NA,NA,NA,NA
-15.10.2026,Patiala,Patrol Teams,,Working,NA,NA,NA,,NA,NA,NA,NA
-15.10.2026,Patiala,Patrol Teams,,Teams on Strike,NA,NA,NA,,NA,NA,NA,NA
-15.10.2026,Patiala,Patrol Teams,,Load Collected,NA,NA,NA,,NA,NA,NA,NA
-15.10.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,08.10.26,14.10.26,Remarks
-15.10.2026,Patiala,Status,ISWM 60 Wards,B2B Collection from Waste Generators,"1,09,000",90% - 95% Covered,,- Collection by concessionaire in all 12 slum areas. / / - D2D collection in all 17 market areas commenced. (4 added)
-15.10.2026,Patiala,Status,ISWM 60 Wards,Daily Wards Collection,60,60,60
-15.10.2026,Patiala,Status,ISWM 60 Wards,B2B Collection by Rehri,545,519,519
-15.10.2026,Patiala,Status,ISWM 60 Wards,Supervisors,55,60,60,All mapped.
-15.10.2026,Patiala,Status,ISWM 60 Wards,Mini Tipper Vehicles (Primary),166,"MC -52, Conc: 40",,All vehicles deployed.
-15.10.2026,Patiala,Status,ISWM 60 Wards,Secondary Collection Vehicles,,MC-17 (out of 15); Conc: 5
-15.10.2026,Patiala,Status,ISWM 60 Wards,Patrol Teams,2,7,7,GVP collection vehicles are working as PATs.
-15.10.2026,Patiala,Status,ISWM 60 Wards,Rapid Action Teams,3,2,2,All RATs working.
-15.10.2026,Patiala,Status,ISWM 60 Wards,QR Code/NFC Installation,"1,09,000","12,000","12,000",No progress since 26 July 2026
-15.10.2026,Patiala,Status,ISWM 60 Wards,Parameter,Required,08.10.26,14.10.26,Remarks
-15.10.2026,Patiala,Status,ISWM 60 Wards,Daily Waste Collected (in TDP),173,125-130,115-120,"12,404.62 MT of waste processed so far. / 12,432.39 MT yet to be processed. / Total 1670.06 MT of waste is lifted in last 14 days. / Total 954.32 MT of waste is lifted in last 8 days."
-15.10.2026,Patiala,Status,ISWM 60 Wards,Garbage Vulnerable Points,0,150-55/175,100-110/175,175 GVPs geo-tagged. / 100-110/175 GVPs are touched regularly. / 12 GVPs eliminated / Now 163 GVPs are left.
-15.10.2026,Patiala,Status,ISWM 60 Wards,Secondary Garbage Points Available,0,"17 (4 compactor sites, 7 bin sites)","17 (4 compactor sites, 7 bin sites)",View cutters installed at 15 points out of 17. / All secondary points are cleaned regularly. / CCTVs are installed at 15 points out of 17. / CCTVs installation at 2 secondary points in process.
-15.10.2026,Patiala,Status,ISWM 60 Wards,Drain Silt & Road Sweeping Waste Col.,Operational
-15.10.2026,Patiala,Status,ISWM 60 Wards,Command Centre- Complaint Redressal,Operational
-15.10.2026,Patiala,Points,,Patiala- 1,1,Samania Gate,63% (5 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,2,Arya Samaj,63% (5 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,3,23 No. Phatak,75% (6 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,4,Model Town,75% (6 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,5,Old Bus Stand Flyover,75% (6 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 2,6,DCW,75% (6 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 2,7,Focal Point,75% (6 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,8,Anardana Chowk,75% (6 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 2,9,MRF Center Focal Point,75% (6 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,10,Kirpal Dairy,88% (7 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,11,Old Sabzi Mandi,88% (7 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,12,Lahori Gate,63% (5 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 2,13,Sirhind Road Bypass,75% (6 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 2,14,Gurbaksh Colony,88% (7 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,15,Rehdi Market,75% (6 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala- 1,16,Modi Mandir,63% (5 out of 8 days cleared)
-15.10.2026,Patiala,Points,,Patiala-2,17,Pathhar Park (Transfer Station),Transfer Station
-15.10.2026,Patiala,Secondary Points,,Date,07.10.26,08.10.26,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Patiala,Secondary Points,,Waste In,NA,NA,NA,NA,SUNDAY,NA,NA,NA
-15.10.2026,Patiala,Secondary Points,,Waste Out,NA,NA,NA,NA,,NA,NA,NA
-15.10.2026,Patiala,Secondary Points,,Balance Waste,NA,NA,NA,NA,,NA,NA,NA
-15.10.2026,Patiala,GVP,,Date,07.10.26,08.10.26,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Patiala,GVP,,Total,163,163,163,163,SUNDAY,163,163,163
-15.10.2026,Patiala,GVP,,Clear,139,05,100,75,,97,113,143
-15.10.2026,Patiala,GVP,,Not Clear,24,158,63,88,,66,50,20
-15.10.2026,Patiala,Processing Plant,,Date,07.10.26,08.10.26,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Patiala,Processing Plant,,Waste In,124.78,26.99,49.51,127.54,95.36,122.32,203.78,119.96
-15.10.2026,Patiala,Processing Plant,,Waste Out,40.24,67.31,0,0,0,0,38.13,0
-15.10.2026,Patiala,Processing Plant,,Balance Waste,11878.22,11837.90,11887.41,12014.95,12110.31,12232.63,12312.43,"12,432.39"
-15.10.2026,Mohali,Status,D2D Collection,Parameter,Required by RFP,08.10.26,14.10.26,Notes/Remarks
-15.10.2026,Mohali,Status,D2D Collection,B2B Collection / -Waste Generators,"70,000",95%
-15.10.2026,Mohali,Status,D2D Collection,Daily Wards Collection,50,50
-15.10.2026,Mohali,Status,D2D Collection,B2B Collection / (Rehri) Vehicles,,466
-15.10.2026,Mohali,Status,D2D Collection,Mini Tipper Vehicles / (Primary),Con: 35; MC: 25,Con: 27; MC 23,,Currently company is deployed only 15-16 Tata Ace vehicles out of 50.
-15.10.2026,Mohali,Status,D2D Collection,Secondary Collection Vehicles,,30
-15.10.2026,Mohali,Status,D2D Collection,Waste Collectors
-15.10.2026,Mohali,Status,D2D Collection,Supervisors,18,18
-15.10.2026,Mohali,Status,D2D Collection,Patrol Teams,4,4,4,Deployed.
-15.10.2026,Mohali,Status,D2D Collection,Daily Waste Collected (in TPD),100,160-195
-15.10.2026,Mohali,Status,D2D Collection,GVPs,0,53/159,,"Out of the total 53 GVP points, the company cleared 39 GVP points on 14.10.2026."
-15.10.2026,Mohali,Status,D2D Collection,Secondary Garbage Points,,,,"• As per report of Area Sanitary Inspectors, / 606 ton waste remains at RMC Points."
-15.10.2026,Mohali,Status,D2D Collection,Waste Collection- / Road Sweeping & Drain Silt,,,,• Sweeping Collection Daily / • Monitored Daily
-15.10.2026,Mohali,Status,D2D Collection,Command Centre- / Complaint Redressal,5 IVR / System Helplines,2 IVR System Helplines Operational
-15.10.2026,Mohali,Secondary Points,,Waste / Date,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26,Total
-15.10.2026,Mohali,Secondary Points,,In Waste,204,159,SUNDAY,272,162,156,953
-15.10.2026,Mohali,Secondary Points,,Out Waste,153,146,,126,162,202,789
-15.10.2026,Mohali,Secondary Points,,Balance Waste,492,520,,637,652,606
-15.10.2026,Mohali,GVP,,GVPs Cleared,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26,Total
-15.10.2026,Mohali,GVP,,Total,53,53,SUNDAY,53,53,53
-15.10.2026,Mohali,GVP,,Clear,31,30,,28,38,39
-15.10.2026,Mohali,GVP,,Not Clear,22,23,,25,15,14
-15.10.2026,Mohali,Processing Plant,Jagatpura Plant,Waste Tracking,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26,Total
-15.10.2026,Mohali,Processing Plant,Jagatpura Plant,In Waste,164,178,SUNDAY,166,158,130,796
-15.10.2026,Mohali,Processing Plant,Jagatpura Plant,Out Waste,582,611,,1136,221,310,2860
-15.10.2026,Mohali,Processing Plant,Jagatpura Plant,Balance Waste,10587,10154,,9184,9121,8941
-15.10.2026,Mohali,Processing Plant,Shahimajra Plant,Waste Tracking,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26,Total
-15.10.2026,Mohali,Processing Plant,Shahimajra Plant,In Waste,43,16,SUNDAY,0,9,32,100
-15.10.2026,Mohali,Processing Plant,Shahimajra Plant,Out Waste,56,0,,131,70,71,328
-15.10.2026,Mohali,Processing Plant,Shahimajra Plant,Balance Waste,2732,2748,,2617,2556,2517
-15.10.2026,Mohali,Patrol Teams,,Working Status,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Mohali,Patrol Teams,,Total Teams,4,4,SUNDAY,4,4,4
-15.10.2026,Mohali,Patrol Teams,,Teams Working,4,3,,4,4,4
-15.10.2026,Mohali,Patrol Teams,,Teams on Strike
-15.10.2026,Mohali,Patrol Teams,,Load Collected,3.67 Ton,2.905 Ton,,4.785 Ton,4.91 Ton,3.725 Ton
-15.10.2026,Mohali,Points,,Zone No.,No. of RMC,Location of RMC Point,Balance Waste at RMC / (Remaining Backlog - Tonnage)
-15.10.2026,Mohali,Points,,1,1,Phase-6,20.7
-15.10.2026,Mohali,Points,,1,2,Pind Mohali Phase-1,101
-15.10.2026,Mohali,Points,,1,3,Sec-57,45
-15.10.2026,Mohali,Points,,1,5,Industrial Area Ph-8,30
-15.10.2026,Mohali,Points,,2,6,Phase-3A,35
-15.10.2026,Mohali,Points,,2,7,"Sec-69, Near Gurukul School",32
-15.10.2026,Mohali,Points,,2,8,Mataur Sec-71,15
-15.10.2026,Mohali,Points,,3,9,"Ph-9, Near H.P.",35
-15.10.2026,Mohali,Points,,3,10,"Ph-10, Manav Mangal School",30
-15.10.2026,Mohali,Points,,3,11,"Ph-11, Near Bab White House",60
-15.10.2026,Mohali,Points,,3,12,"sec-67, City Park",33
-15.10.2026,Mohali,Points,,4,13,Sector 80 near Mohali Firni,79
-15.10.2026,Mohali,Points,,4,14,"Sec-77, Opp. Homeland",90
-15.10.2026,Mohali,Points,,Total,,,606 Ton
-15.10.2026,Mohali,Sweeping - Main Roads,Main Roads,Date,Targeted (KMs),Achieved (KMs),Shortfall (KMs),Remarks / Reasons for Shortfall
-15.10.2026,Mohali,Sweeping - Main Roads,Main Roads,08.10.26,138.2,157.4
-15.10.2026,Mohali,Sweeping - Main Roads,Main Roads,09.10.26,135.48,173.6
-15.10.2026,Mohali,Sweeping - Main Roads,Main Roads,10.10.26,138.2,154.6
-15.10.2026,Mohali,Sweeping - Main Roads,Main Roads,11.10.26,SUNDAY
-15.10.2026,Mohali,Sweeping - Main Roads,Main Roads,12.10.26,135.48,169.6
-15.10.2026,Mohali,Sweeping - Main Roads,Main Roads,13.10.26,138.2,161.6
-15.10.2026,Mohali,Sweeping - Main Roads,Main Roads,14.10.26,135.48,176.70
-15.10.2026,Mohali,Sweeping - Main Roads,Main Roads,Total
-15.10.2026,Mohali,Machines - Main Roads,Main Roads,MECHANICAL SWEEPING / MACHINES,As per RFP,Deployed,Details of Deployed Machines,Pending Deployment Timeline / (if any)
-15.10.2026,Mohali,Machines - Main Roads,Main Roads,,4,4
-15.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Machines,As per RFP,Deployed,Pending Deployment
-15.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Road Sweeping,2,3,0
-15.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Litter Picker,2,2,0
-15.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Tractor Trolley,4,4,0
-15.10.2026,Jalandhar,Machines - Main Roads,Main Roads (250 km),Water Washer,2,2,0
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Datev,Targeted (KMs),Achieved (KMs),Remarks
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),07.10.26,90KM,93.62
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),08.10.26,90KM,91.92
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),09.10.26,90KM,,Due to rain couldn’t operate
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),10.10.26,90KM,91.01
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),11.10.26,,,SUNDAY OFF
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),12.10.26,90KM,94.57
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),13.10.26,90KM,92.55
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),14.10.26,90KM,92.16
-15.10.2026,Jalandhar,Sweeping - Main Roads,Main Roads (250 km),Total,540KM,463.67
-15.10.2026,Amritsar,Status,41 Wards,Parameter,Required / (as per norms),08.10.26,14.10.26,Remarks / Action Plan with Timeline
-15.10.2026,Amritsar,Status,41 Wards,B2B Collection (Total No. / % covered),"337,289",85 %,,"Scheduled shift: 282,366 units covered; In Subsequent shifts: 54,923 units (8,548 residential + 46,375 commercial); Commercial establishments are serviced in afternoon/evening hours by design; Single-shift gap: Additional fleet required to cover 54,923 units in one scheduled shift."
-15.10.2026,Amritsar,Status,41 Wards,Daily Wards Collection (No. of wards),85 / 5,82 / 5,,"QR monitoring covers ~50–60% of field ops; rickshaw/trolley tracked via Beat Supervisor, Gate Passes & Weighbridge records. No additional requirement."
-15.10.2026,Amritsar,Status,41 Wards,B2B Rehri (No.),500,425,425,Additional requirement: 75 Rickshaws. Capacity 200 units/shift; deployed in narrow lanes.
-15.10.2026,Amritsar,Status,41 Wards,B2B Mini Tipper Vehicles,256,249,249
-15.10.2026,Amritsar,Status,41 Wards,B2B Trolley,93,65
-15.10.2026,Amritsar,Status,41 Wards,Secondary Collection Vehicles (MC / Conc.),Same as primary fleet,24 Big Tippers / + 93 Trolleys
-15.10.2026,Amritsar,Status,41 Wards,Waste Collectors (1 per 200 generators),"1,687",1695,1302
-15.10.2026,Amritsar,Status,41 Wards,Supervisors (1/200 generators or 1/10 workers),177,162
-15.10.2026,Amritsar,Status,41 Wards,Parameter,Required / (as per norms),08.10.26,14.10.26,Remarks / Action Plan with Timeline
-15.10.2026,Amritsar,Status,41 Wards,Patrol Teams / Patrolling Vehicles (Two 8-hr Shifts),16,10,,As required
-15.10.2026,Amritsar,Status,41 Wards,"Rapid Action Teams (RAT) (Vehicles, Manpower & Shifts)",Min. 1 dedicated team,5,,"Deployed for emergency sanitation, complaint response & special events. No additional requirement."
-15.10.2026,Amritsar,Status,41 Wards,Daily Waste Collected (in TPD),T1: 300 ±20% / T2: 274,710 MT/day,,Existing generation rates require repeated transportation & processing throughout the day.
-15.10.2026,Amritsar,Status,41 Wards,Daily Waste Processed (in TPD),—,—
-15.10.2026,Amritsar,Status,41 Wards,Garbage Vulnerable Points (GVPs),Zero; visibly clean city within 15 days of LoI.,28 (200 to 250 open spots)
-15.10.2026,Amritsar,Status,41 Wards,Secondary Garbage Points / RMCs Available,Vendor to establish & maintain / MCA to provide/facilitate suitable land,4 operational,,Ranjit Avenue - / Jahajgarh / Naraingarh / Hall Gate
-15.10.2026,Amritsar,Status,41 Wards,Command Centre – Complaint Redressal (IVR / Helpline),"Command Centre - Room No.226, MC Office. Toll Free No. 1800-203-5850",,,Functional
-15.10.2026,Amritsar,Status,44 Wards — North,Parameter,Required / (as per norms),14.10.26,Remarks / Action Plan with Timeline
-15.10.2026,Amritsar,Status,44 Wards — North,B2B Collection (Total No. / % covered),68000,22400,Commercial -Survey Under progress; Residential - Survey Under progress
-15.10.2026,Amritsar,Status,44 Wards — North,Daily Wards Collection (No. of wards),13,8,"Ward No. 1,2,3,82,85,80,79,81 [8 Complete (100%)]"
-15.10.2026,Amritsar,Status,44 Wards — North,B2B Rehri (No.),50,47,Balance by 15.10-2026
-15.10.2026,Amritsar,Status,44 Wards — North,B2B Mini Tipper Vehicles,70,44
-15.10.2026,Amritsar,Status,44 Wards — North,B2B Trolley,18,5,100% by 30-10-2026
-15.10.2026,Amritsar,Status,44 Wards — North,Secondary Collection Vehicles (MC / Conc.),06,4,100% by 30-10.-2026
-15.10.2026,Amritsar,Status,44 Wards — North,Waste Collectors (1 per 200 generators),340,180,100% by 30.10.2026
-15.10.2026,Amritsar,Status,44 Wards — North,Supervisors (1/200 generators or 1/10 workers),34,12,24 surveyors more to hire
-15.10.2026,Amritsar,Status,44 Wards — North,Patrol Teams / Patrolling Vehicles (Two 8-hr Shifts),04,1,03 by 30.10.2026
-15.10.2026,Amritsar,Status,44 Wards — North,"Rapid Action Teams (RAT) (Vehicles, Manpower & Shifts)",01,0,01 by 30.10.2026
-15.10.2026,Amritsar,Secondary Points,,Date,07.10.26,08.10.26,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Amritsar,Secondary Points,,Waste In
-15.10.2026,Amritsar,Secondary Points,,Waste Out
-15.10.2026,Amritsar,Secondary Points,,Balance Waste
-15.10.2026,Amritsar,GVP,,Date,07.10.26,08.10.26,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Amritsar,GVP,,Total,cleaned daily
-15.10.2026,Amritsar,GVP,,Clear
-15.10.2026,Amritsar,GVP,,Not Clear
-15.10.2026,Amritsar,Processing Plant,,Date,07.10.26,08.10.26,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Amritsar,Processing Plant,,Waste In
-15.10.2026,Amritsar,Processing Plant,,Waste Out
-15.10.2026,Amritsar,Processing Plant,,Balance Waste
-15.10.2026,Amritsar,Processing Plant,,Date,07.10.26,08.10.26,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Amritsar,Processing Plant,,Waste In
-15.10.2026,Amritsar,Processing Plant,,Waste Out
-15.10.2026,Amritsar,Processing Plant,,Balance Waste
-15.10.2026,Amritsar,Patrol Teams,,Date,07.10.26,08.10.26,09.10.26,10.10.26,11.10.26,12.10.26,13.10.26,14.10.26
-15.10.2026,Amritsar,Patrol Teams,,Total Teams,10,10,10,10,10,10,10,10
-15.10.2026,Amritsar,Patrol Teams,,Working,9,9,8,9,9,9,9,9
-15.10.2026,Amritsar,Patrol Teams,,Teams on Strike,1 (break down),1 (break down),2 (break down),1 (break down),1 (break down),1 (break down),1 (break down),1 (break down)
-15.10.2026,Amritsar,Patrol Teams,,Load Collected,63000 kg,62900 kg,62200,62800 kg,63000 kg,62700 kg,63000 kg,62750 kg
-15.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Datec,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-15.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,07.10.26,192 Kms Daily,0,Zero machinery is working from 3-10-2026
-15.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,08.10.26,,0
-15.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,09.10.26,,0
-15.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,10.10.26,,0
-15.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,11.10.26,,0
-15.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,12.10.26,,0
-15.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,13.10.26,,0
-15.10.2026,Amritsar,Sweeping - Main Roads,Earlier Contract,Total (7 Days),1344,0
-15.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-15.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,Road sweeping machine,4,0,4
-15.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,water tanker,4,0,4
-15.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,Tractor trolley,4,0,4
-15.10.2026,Amritsar,Machines - Main Roads,Earlier Contract,litter picker,4,0,4
-15.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-15.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,08.10.26,175,65,"As per the provisions of RFP, The total prescribed fleet of machinery and manpower has still not been deployed to the required level. Further the quality and performance of work being carried out by M/s Lion ASR pvt. ltd. is not up to the prescribed standards and is found to be unsatisfactory."
-15.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,09.10.26,175,66
-15.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,10.10.26,175,68
-15.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,11.10.26,175,70
-15.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,12.10.26,175,75
-15.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,13.10.26,Week off,week off,week off
-15.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,14.10.26,175,69
-15.10.2026,Amritsar,Sweeping - Internal Roads,Two Packages,Total,1050,413
-15.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-15.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Mechanical sweeping machine,4,4
-15.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Road washer (1 Water Jetting + 1 Road Washer working),4,4
-15.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Tractor trolley,8,8
-15.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Litter picker,12,12
-15.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Water Tanker,8,3,5
-15.10.2026,Amritsar,Machines - Internal Roads,Two Packages,Bush Cutter,20,20
-15.10.2026,Amritsar,Sweeping - Internal Roads,North,Date,Targeted (KMs),Achieved (KMs),Remarks / Reasons for Shortfall
-15.10.2026,Amritsar,Sweeping - Internal Roads,North,07.10.26,108,46
-15.10.2026,Amritsar,Sweeping - Internal Roads,North,08.10.26,108,46
-15.10.2026,Amritsar,Sweeping - Internal Roads,North,09.10.26,108,46
-15.10.2026,Amritsar,Sweeping - Internal Roads,North,10.10.26,108,46
-15.10.2026,Amritsar,Sweeping - Internal Roads,North,11.10.26,108,46
-15.10.2026,Amritsar,Sweeping - Internal Roads,North,12.10.26,108,46
-15.10.2026,Amritsar,Sweeping - Internal Roads,North,13.10.26,108,46
-15.10.2026,Amritsar,Sweeping - Internal Roads,North,Total,216,322
-15.10.2026,Amritsar,Machines - Internal Roads,North,Machines,As per RFP,Deployed,Pending Deployment timeline (if any)
-15.10.2026,Amritsar,Machines - Internal Roads,North,Mechanical sweeping machine,2,1,1
-15.10.2026,Amritsar,Machines - Internal Roads,North,Road washer (1 Water Jetting + 1 Road Washer working),2,2,0
-15.10.2026,Amritsar,Machines - Internal Roads,North,Tractor trolley,2,2,0
-15.10.2026,Amritsar,Machines - Internal Roads,North,Litter picker,2,2,0
-15.10.2026,Amritsar,Machines - Internal Roads,North,Water Tanker,-,1
-15.10.2026,Amritsar,Machines - Internal Roads,North,Bush Cutter,10,10,0
-</script>
-<script type="text/plain" id="seed-norms">
-city,package,metric,target
-Amritsar,41 Wards,B2B Collection (units),337289
-Amritsar,41 Wards,Daily Wards Collection,85
-Amritsar,41 Wards,B2B Rehri,500
-Amritsar,41 Wards,B2B Mini Tipper Vehicles,256
-Amritsar,41 Wards,B2B Trolley,93
-Amritsar,41 Wards,Waste Collectors,1687
-Amritsar,41 Wards,Supervisors,177
-Amritsar,41 Wards,Patrol Teams,16
-Amritsar,41 Wards,Rapid Action Teams,1
-Amritsar,41 Wards,Daily Waste Collected (TPD),574
-Amritsar,44 Wards — North,B2B Collection (units),68000
-Amritsar,44 Wards — North,Daily Wards Collection,13
-Amritsar,44 Wards — North,B2B Rehri,50
-Amritsar,44 Wards — North,B2B Mini Tipper Vehicles,70
-Amritsar,44 Wards — North,B2B Trolley,18
-Amritsar,44 Wards — North,Secondary Collection Vehicles,6
-Amritsar,44 Wards — North,Waste Collectors,340
-Amritsar,44 Wards — North,Supervisors,34
-Amritsar,44 Wards — North,Patrol Teams,4
-Amritsar,44 Wards — North,Rapid Action Teams,1
-Amritsar,Earlier Contract,Road Sweeping Machine,4
-Amritsar,Earlier Contract,Water Tanker,4
-Amritsar,Earlier Contract,Tractor Trolley,4
-Amritsar,Earlier Contract,Litter Picker,4
-Amritsar,Two Packages,Mechanical Sweeping Machine,4
-Amritsar,Two Packages,Road Washer,4
-Amritsar,Two Packages,Tractor Trolley,8
-Amritsar,Two Packages,Litter Picker,12
-Amritsar,Two Packages,Water Tanker,8
-Jalandhar,Main Roads (250 km),Road Sweeping,2
-Jalandhar,Main Roads (250 km),Litter Picker,2
-Jalandhar,Main Roads (250 km),Tractor Trolley,4
-Jalandhar,Main Roads (250 km),Water Washer,2
-Mohali,D2D Collection,B2B Collection (units),70000
-Mohali,D2D Collection,Daily Wards Collection,50
-Mohali,D2D Collection,Supervisors,18
-Mohali,D2D Collection,B2B Mini Tipper Vehicles,60
-Mohali,Main Roads,Mechanical Sweeping Machines,4
-Patiala,ISWM 60 Wards,B2B Collection (units),109000
-Patiala,ISWM 60 Wards,Daily Wards Collection,60
-Patiala,ISWM 60 Wards,B2B Rehri,545
-Patiala,ISWM 60 Wards,Supervisors,55
-Patiala,ISWM 60 Wards,B2B Mini Tipper Vehicles,166
-Patiala,ISWM 60 Wards,Patrol Teams,2
-Patiala,ISWM 60 Wards,Rapid Action Teams,3
-Patiala,ISWM 60 Wards,Daily Waste Collected (TPD),173
-Patiala,ISWM 60 Wards,Garbage Vulnerable Points,176
-Patiala,ISWM 60 Wards,Secondary Garbage Points,17
-Patiala,Internal Roads (600 km),Road Sweeper / Mechanical Sweeper,5
-Patiala,Internal Roads (600 km),Road Washer,5
-Patiala,Internal Roads (600 km),Vacuum Leaf / Litter Picker,5
-Amritsar,Two Packages,Bush Cutter,20
-Mohali,D2D Collection,Patrol Teams,4
-Mohali,D2D Collection,Daily Waste Collected (TPD),100
-Amritsar,North,Mechanical Sweeping Machine,2
-Amritsar,North,Road Washer,2
-Amritsar,North,Tractor Trolley,2
-Amritsar,North,Litter Picker,2
-Amritsar,North,Bush Cutter,10
+Amritsar,ISWM,41 Wards,Status,B2B Collection (units),,337289,85%,282366 units covered on scheduled shift,02.09.2026
+Amritsar,ISWM,41 Wards,Status,Daily Wards Collection,,85,82,QR monitoring covers 50-60 percent of field operations,02.09.2026
+Amritsar,ISWM,41 Wards,Status,B2B Rehri,,500,425,Additional requirement 75 rickshaws,02.09.2026
+Amritsar,ISWM,41 Wards,Status,B2B Mini Tipper Vehicles,,256,244,Additional requirement 12; capacity 750 units,02.09.2026
+Amritsar,ISWM,41 Wards,Status,B2B Trolley,,93,93,,02.09.2026
+Amritsar,ISWM,41 Wards,Status,Waste Collectors,,1687,1575,Norm 1 per 200 generators,02.09.2026
+Amritsar,ISWM,41 Wards,Status,Supervisors,,177,162,Norm 1 per 10 workers,02.09.2026
+Amritsar,ISWM,41 Wards,Status,Patrol Teams,,16,10,Two 8-hour shifts required,02.09.2026
+Amritsar,ISWM,41 Wards,Status,Rapid Action Teams,,1,5,Deployed for emergency sanitation,02.09.2026
+Amritsar,ISWM,41 Wards,Status,Daily Waste Collected (TPD),,574,710,T1 300 plus-minus 20 percent; T2 274,02.09.2026
+Amritsar,ISWM,41 Wards,Status,Garbage Vulnerable Points,,,28,And 200 to 250 open spots; portal from 05.09.2026,02.09.2026
+Amritsar,ISWM,41 Wards,Status,Secondary Garbage Points / RMCs,,,4 operational,Ranjit Avenue operational,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,B2B Collection (units),,73807,2700,Commercial 17672 and residential 56135,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Daily Wards Collection,,17,3,Wards 3 6 and 7 complete,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,B2B Rehri,,50,5,100 percent by 07.09.2026,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,B2B Mini Tipper Vehicles,,70,16,14 by 07.09.2026 and 10 more by 10.09.2026,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,B2B Trolley,,18,4,100 percent by 15.09.2026,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Secondary Collection Vehicles,,6,4,100 percent by 15.09.2026,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Waste Collectors,,370,60,100 percent by 15.09.2026,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Supervisors,,37,4,12 surveyors extra,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Patrol Teams,,4,0,4 by 10.09.2026,02.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Rapid Action Teams,,1,0,1 by 04.09.2026,02.09.2026
+Amritsar,ISWM,,Patrol Teams,Total Teams,27.08.2026,,10,,02.09.2026
+Amritsar,ISWM,,Patrol Teams,Working,27.08.2026,,10,,02.09.2026
+Amritsar,ISWM,,Patrol Teams,Teams on Strike,27.08.2026,,0,,02.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),27.08.2026,,74105,,02.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),28.08.2026,,76475,,02.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),29.08.2026,,73650,,02.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),31.08.2026,,77870,,02.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),01.09.2026,,75050,,02.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),02.09.2026,,77250,Week total 454400 kg,02.09.2026
+Amritsar,ISWM,,Secondary Points,Total,02.09.2026,,28,And 200 to 250 open spots,02.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,27.08.2026,192,16,Sporadic operations; minimal supervision,02.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,28.08.2026,192,18,,02.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,29.08.2026,192,17,,02.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,30.08.2026,192,19,,02.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,31.08.2026,192,16,,02.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Machines,Road Sweeping Machine,,4,2,2 pending,02.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Machines,Water Tanker,,4,2,2 pending,02.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Machines,Tractor Trolley,,4,4,,02.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Machines,Litter Picker,,4,0,4 pending,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,27.08.2026,175,0,Manpower issue,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,28.08.2026,175,0,Manpower issue,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,29.08.2026,175,115.45,Concessionaire directed to focus deployment,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,30.08.2026,175,127.30,,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,31.08.2026,175,94.50,,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Mechanical Sweeping Machine,,4,4,,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Road Washer,,4,2,Balance 2 by 15.09.2026,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Tractor Trolley,,8,6,2 by 07.09.2026,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Litter Picker,,12,12,,02.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Water Tanker,,8,6,2 by 07.09.2026,02.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,27.08.2026,60,61,,02.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,28.08.2026,60,0,Rakshabandhan — labour unavailable,02.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,29.08.2026,60,58.50,,02.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,30.08.2026,60,63,Sunday but sweeping done,02.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,31.08.2026,60,60,,02.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Machines,Road Sweeping,,2,2,,02.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Machines,Litter Picker,,2,2,,02.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Machines,Tractor Trolley,,4,4,,02.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Machines,Water Washer,,2,2,,02.09.2026
+Mohali,ISWM,D2D Collection,Status,B2B Collection (units),,70000,95%,Waste generators mapping report pending,02.09.2026
+Mohali,ISWM,D2D Collection,Status,Daily Wards Collection,,50,50,,02.09.2026
+Mohali,ISWM,D2D Collection,Status,B2B Rehri,,,466,,02.09.2026
+Mohali,ISWM,D2D Collection,Status,Supervisors,,18,18,Deployed,02.09.2026
+Mohali,ISWM,D2D Collection,Status,B2B Mini Tipper Vehicles,,60,50,Required Con 35 and MC 25; deployed Con 27 and MC 23,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,27.08.2026,,140,,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,28.08.2026,,102,,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,29.08.2026,,143,,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,31.08.2026,,209,,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,01.09.2026,,180,Week total 774 T,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,27.08.2026,,133,,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,28.08.2026,,0,,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,29.08.2026,,100,,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,31.08.2026,,168,,02.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,01.09.2026,,107,Week total 508 T,02.09.2026
+Mohali,ISWM,,Secondary Points,Balance Waste,01.09.2026,,967,,02.09.2026
+Mohali,ISWM,,GVP,Total,01.09.2026,,47,,02.09.2026
+Mohali,ISWM,,GVP,Clear,27.08.2026,,2,,02.09.2026
+Mohali,ISWM,,GVP,Clear,28.08.2026,,0,,02.09.2026
+Mohali,ISWM,,GVP,Clear,29.08.2026,,2,,02.09.2026
+Mohali,ISWM,,GVP,Clear,31.08.2026,,6,,02.09.2026
+Mohali,ISWM,,GVP,Clear,01.09.2026,,4,43 not clear,02.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste In,01.09.2026,,127,Week total 746 T,02.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste Out,01.09.2026,,169,Week total 1122 T,02.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Balance Waste,01.09.2026,,9762,,02.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste In,01.09.2026,,35,Week total 132 T,02.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste Out,01.09.2026,,0,Nil all week,02.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Balance Waste,01.09.2026,,1821,,02.09.2026
+Mohali,ISWM,,Patrol Teams,Total Teams,01.09.2026,,4,,02.09.2026
+Mohali,ISWM,,Patrol Teams,Working,01.09.2026,,0,,02.09.2026
+Mohali,ISWM,,Patrol Teams,Load Collected (kg),01.09.2026,,0,Nil all week,02.09.2026
+Mohali,ISWM,,Points,Sec-67 City Park,,,195,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Industrial Area Ph-8,,,154,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Ph-9 Near H.P.,,,100,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Sector 80 Near Mohali Firni,,,94,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Phase-3A,,,80,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Mataur Sec-71,,,75,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Ph-11 Near Bab White House,,,65,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Ph-10 Manav Mangal School,,,50,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Sec-77 Opp. Homeland,,,45,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Sec-57,,,33,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Phase-6,,,29,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Pind Mohali Phase-1,,,29,Balance waste at RMC in tonnes,02.09.2026
+Mohali,ISWM,,Points,Sec-69 Near Gurukul School,,,18,Balance waste at RMC in tonnes,02.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,27.08.2026,145.48,167,,02.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,28.08.2026,139,187,,02.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,29.08.2026,145.48,156,,02.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,31.08.2026,139,194,,02.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Machines,Mechanical Sweeping Machines,,4,4,,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,B2B Collection (units),,109000,90-95%,D2D by concessionaire in 11 slum areas; 410 uniforms and 60 ID cards issued,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Daily Wards Collection,,60,60,,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,B2B Rehri,,545,519,,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Supervisors,,55,60,All mapped,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,B2B Mini Tipper Vehicles,,166,92,MC 52 and concessionaire 40,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Patrol Teams,,2,7,,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Rapid Action Teams,,3,2,All RATs are working,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Daily Waste Collected (TPD),,173,0,Weighbridge obstructed; notice issued 02.09.2026,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Garbage Vulnerable Points,,176,78,176 geo-tagged; 78 touched regularly; 6 eliminated,02.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Secondary Garbage Points,,17,17,4 compactor sites and 7 bin sites,02.09.2026
+Patiala,ISWM,,GVP,Total,02.09.2026,,170,,02.09.2026
+Patiala,ISWM,,GVP,Clear,27.08.2026,,84,,02.09.2026
+Patiala,ISWM,,GVP,Clear,28.08.2026,,49,,02.09.2026
+Patiala,ISWM,,GVP,Clear,29.08.2026,,84,,02.09.2026
+Patiala,ISWM,,GVP,Clear,31.08.2026,,78,,02.09.2026
+Patiala,ISWM,,GVP,Clear,01.09.2026,,73,,02.09.2026
+Patiala,ISWM,,GVP,Clear,02.09.2026,,101,69 not clear,02.09.2026
+Patiala,ISWM,,Processing Plant,Balance Waste,02.09.2026,,12246,Dump issue all week; 7453.92 MT processed so far,02.09.2026
+Patiala,ISWM,,Patrol Teams,Total Teams,02.09.2026,,7,,02.09.2026
+Patiala,ISWM,,Patrol Teams,Working,02.09.2026,,7,,02.09.2026
+Patiala,ISWM,,Points,Arya Samaj,,100,100,Joint inspection 02.09.2026 — percent clearance,02.09.2026
+Patiala,ISWM,,Points,23 No. Phatak,,100,100,,02.09.2026
+Patiala,ISWM,,Points,Sirhind Road Bypass,,100,100,,02.09.2026
+Patiala,ISWM,,Points,Samania Gate,,100,80,,02.09.2026
+Patiala,ISWM,,Points,Old Bus Stand Flyover,,100,80,,02.09.2026
+Patiala,ISWM,,Points,DCW,,100,80,,02.09.2026
+Patiala,ISWM,,Points,Focal Point,,100,80,,02.09.2026
+Patiala,ISWM,,Points,MRF Center Focal Point,,100,80,,02.09.2026
+Patiala,ISWM,,Points,Kirpal Dairy,,100,80,,02.09.2026
+Patiala,ISWM,,Points,Old Sabzi Mandi,,100,80,,02.09.2026
+Patiala,ISWM,,Points,Gurbaksh Colony,,100,80,,02.09.2026
+Patiala,ISWM,,Points,Anardana Chowk,,100,60,,02.09.2026
+Patiala,ISWM,,Points,Rehdi Market,,100,60,,02.09.2026
+Patiala,ISWM,,Points,Lahori Gate,,100,40,Sewer overflow,02.09.2026
+Patiala,ISWM,,Points,Modi Mandir,,100,40,,02.09.2026
+Patiala,ISWM,,Points,Model Town,,100,0,,02.09.2026
+Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),Daily,Sweeping,27.08.2026,75.45,13,11 km mechanical and 2 km manual sweeping,02.09.2026
+Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),Daily,Sweeping,29.08.2026,77.256,0,No work due to strike,02.09.2026
+Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),Daily,Sweeping,31.08.2026,77.37,0,6 km deep cleaning; no mechanical sweeping,02.09.2026
+Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),Daily,Sweeping,01.09.2026,77.37,0,200 m manual cleaning; no mechanical sweeping,02.09.2026
+Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),Daily,Sweeping,02.09.2026,77.37,0,No satisfactory cleaning,02.09.2026
+Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),Machines,Road Sweeper / Mechanical Sweeper,,5,3,Termination under process,02.09.2026
+Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),Machines,Road Washer,,5,2,Termination under process,02.09.2026
+Patiala,Mech Sweeping Internal Roads,Internal Roads (600 km),Machines,Vacuum Leaf / Litter Picker,,5,2,Termination under process,02.09.2026
+Patiala,ISWM,,GVP,Eliminated,02.09.2026,,6,Eliminated to date as reported on 02.09.2026,02.09.2026
+Amritsar,ISWM,41 Wards,Status,B2B Collection (units),,337289,85%,"282,366 units in scheduled shift; 54,923 in later shifts",09.09.2026
+Amritsar,ISWM,41 Wards,Status,Daily Wards Collection,,85,82,QR monitoring covers 50-60 percent of field operations,09.09.2026
+Amritsar,ISWM,41 Wards,Status,B2B Rehri,,500,425,Additional requirement 75 rickshaws,09.09.2026
+Amritsar,ISWM,41 Wards,Status,B2B Mini Tipper Vehicles,,256,244,Additional requirement 12,09.09.2026
+Amritsar,ISWM,41 Wards,Status,B2B Trolley,,93,93,,09.09.2026
+Amritsar,ISWM,41 Wards,Status,Waste Collectors,,1687,1575,Norm 1 per 200 generators,09.09.2026
+Amritsar,ISWM,41 Wards,Status,Supervisors,,177,162,Norm 1 per 10 workers,09.09.2026
+Amritsar,ISWM,41 Wards,Status,Patrol Teams,,16,10,Two 8-hour shifts required,09.09.2026
+Amritsar,ISWM,41 Wards,Status,Rapid Action Teams,,1,5,Deployed for emergency sanitation,09.09.2026
+Amritsar,ISWM,41 Wards,Status,Daily Waste Collected (TPD),,574,710,T1 300 plus-minus 20 percent; T2 274,09.09.2026
+Amritsar,ISWM,41 Wards,Status,Garbage Vulnerable Points,,,28,And 200 to 250 open spots; portal from 05.09.2026,09.09.2026
+Amritsar,ISWM,41 Wards,Status,Secondary Garbage Points / RMCs,,,4 operational,"Ranjit Avenue, Jahajgarh, Naraingarh, Hall Gate",09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,B2B Collection (units),,73807,2700,"Commercial 17,672 and residential 56,135",09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Daily Wards Collection,,17,3,"Wards 3, 6 and 7 complete",09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,B2B Rehri,,50,5,100 percent by 07.09.2026,09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,B2B Mini Tipper Vehicles,,70,16,14 by 07.09.2026; 10 more by 10.09.2026; balance by 15.09.2026,09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,B2B Trolley,,18,4,100 percent by 15.09.2026,09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Secondary Collection Vehicles,,6,4,100 percent by 15.09.2026,09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Waste Collectors,,370,60,100 percent by 15.09.2026,09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Supervisors,,37,4,12 surveyors extra,09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Patrol Teams,,4,0,4 by 10.09.2026,09.09.2026
+Amritsar,ISWM,44 Wards — North,Status,Rapid Action Teams,,1,0,1 by 04.09.2026,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Total Teams,03.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Total Teams,04.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Total Teams,05.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Total Teams,06.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Total Teams,07.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Total Teams,09.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Working,03.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Working,04.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Working,05.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Working,06.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Working,07.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Working,09.09.2026,,10,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Teams on Strike,03.09.2026,,0,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Teams on Strike,04.09.2026,,0,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Teams on Strike,05.09.2026,,0,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Teams on Strike,06.09.2026,,0,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Teams on Strike,07.09.2026,,0,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Teams on Strike,09.09.2026,,0,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),03.09.2026,,74105,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),04.09.2026,,76475,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),05.09.2026,,73650,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),06.09.2026,,77870,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),07.09.2026,,75050,,09.09.2026
+Amritsar,ISWM,,Patrol Teams,Load Collected (kg),09.09.2026,,77250,"Week total 454,400 kg",09.09.2026
+Amritsar,ISWM,,GVP,Total,03.09.2026,,28,And 200 to 250 open spots; daily clearance not filled,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,03.09.2026,192,16,Sporadic operations; minimal supervision; SCN for termination issued,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,04.09.2026,192,18,,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,05.09.2026,192,17,,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,06.09.2026,192,19,,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,07.09.2026,192,16,,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,08.09.2026,192,15,,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Daily,Sweeping,09.09.2026,192,20,,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Machines,Road Sweeping Machine,,4,2,2 pending,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Machines,Water Tanker,,4,2,2 pending,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Machines,Tractor Trolley,,4,4,,09.09.2026
+Amritsar,Mech Sweeping Main Roads,Earlier Contract,Machines,Litter Picker,,4,0,4 pending,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,03.09.2026,175,0,Manpower issue,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,04.09.2026,175,0,Manpower issue,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,05.09.2026,175,115.45,Directed to focus on deep cleaning this month,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,06.09.2026,175,127.3,,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,07.09.2026,175,94.5,,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,08.09.2026,,Week off,Week off,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Daily,Sweeping,09.09.2026,175,147.7,,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Mechanical Sweeping Machine,,4,4,,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Road Washer,,4,2,Balance 2 by 15.09.2026,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Tractor Trolley,,8,6,2 by 07.09.2026,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Litter Picker,,12,12,,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Water Tanker,,8,6,2 by 07.09.2026,09.09.2026
+Amritsar,Mech Sweeping Internal Roads,Two Packages,Machines,Bush Cutter,,20,20,,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,03.09.2026,60,0,Rain,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,04.09.2026,60,0,Rain,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,05.09.2026,60,60,,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,06.09.2026,,Sunday,Sunday,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,07.09.2026,60,36,One road sweeper broke down,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,08.09.2026,60,61.76,,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Daily,Sweeping,09.09.2026,60,60,,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Machines,Road Sweeping,,2,2,,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Machines,Litter Picker,,2,2,,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Machines,Water Washer,,2,2,,09.09.2026
+Jalandhar,Mech Sweeping Main Roads,Main Roads (250 km),Machines,Tractor Trolley,,4,4,,09.09.2026
+Mohali,ISWM,D2D Collection,Status,B2B Collection (units),,70000,95%,"Waste generator mapping survey stopped by union; phases 1, 2, 3-A, 4, 5, 6, 10 and villages done",09.09.2026
+Mohali,ISWM,D2D Collection,Status,Daily Wards Collection,,50,50,,09.09.2026
+Mohali,ISWM,D2D Collection,Status,B2B Rehri,,,466,,09.09.2026
+Mohali,ISWM,D2D Collection,Status,Supervisors,,18,18,Deployed,09.09.2026
+Mohali,ISWM,D2D Collection,Status,B2B Mini Tipper Vehicles,,60,50,Required Con 35 and MC 25; deployed Con 27 and MC 23,09.09.2026
+Mohali,ISWM,D2D Collection,Status,Secondary Collection Vehicles,,,30,,09.09.2026
+Mohali,ISWM,D2D Collection,Status,Patrol Teams,,4,4,Reported as deployed,09.09.2026
+Mohali,ISWM,D2D Collection,Status,Daily Waste Collected (TPD),,100,160-195,,09.09.2026
+Mohali,ISWM,D2D Collection,Status,Garbage Vulnerable Points,,,51,Reported as 51/159; Conc. supervisor and MC SI to monitor,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,02.09.2026,,204,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,03.09.2026,,142,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,04.09.2026,,162,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,05.09.2026,,171,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,07.09.2026,,251,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,08.09.2026,,149,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste In,09.09.2026,,149,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,02.09.2026,,166,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,03.09.2026,,193,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,04.09.2026,,193,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,05.09.2026,,179,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,07.09.2026,,154,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,08.09.2026,,186,,09.09.2026
+Mohali,ISWM,,Secondary Points,Waste Out,09.09.2026,,84,,09.09.2026
+Mohali,ISWM,,Secondary Points,Balance Waste,02.09.2026,,738,,09.09.2026
+Mohali,ISWM,,Secondary Points,Balance Waste,03.09.2026,,964,,09.09.2026
+Mohali,ISWM,,Secondary Points,Balance Waste,04.09.2026,,934,,09.09.2026
+Mohali,ISWM,,Secondary Points,Balance Waste,05.09.2026,,926,,09.09.2026
+Mohali,ISWM,,Secondary Points,Balance Waste,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,,Secondary Points,Balance Waste,07.09.2026,,976,,09.09.2026
+Mohali,ISWM,,Secondary Points,Balance Waste,08.09.2026,,934,,09.09.2026
+Mohali,ISWM,,Secondary Points,Balance Waste,09.09.2026,,917,,09.09.2026
+Mohali,ISWM,,GVP,Total,02.09.2026,,49,,09.09.2026
+Mohali,ISWM,,GVP,Total,03.09.2026,,51,,09.09.2026
+Mohali,ISWM,,GVP,Total,04.09.2026,,51,,09.09.2026
+Mohali,ISWM,,GVP,Total,05.09.2026,,51,,09.09.2026
+Mohali,ISWM,,GVP,Total,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,,GVP,Total,07.09.2026,,51,,09.09.2026
+Mohali,ISWM,,GVP,Total,08.09.2026,,51,,09.09.2026
+Mohali,ISWM,,GVP,Total,09.09.2026,,51,,09.09.2026
+Mohali,ISWM,,GVP,Clear,02.09.2026,,9,,09.09.2026
+Mohali,ISWM,,GVP,Clear,03.09.2026,,13,,09.09.2026
+Mohali,ISWM,,GVP,Clear,04.09.2026,,7,,09.09.2026
+Mohali,ISWM,,GVP,Clear,05.09.2026,,10,,09.09.2026
+Mohali,ISWM,,GVP,Clear,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,,GVP,Clear,07.09.2026,,12,,09.09.2026
+Mohali,ISWM,,GVP,Clear,08.09.2026,,7,,09.09.2026
+Mohali,ISWM,,GVP,Clear,09.09.2026,,9,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste In,02.09.2026,,158,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste In,03.09.2026,,124,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste In,04.09.2026,,145,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste In,05.09.2026,,111,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste In,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste In,07.09.2026,,120,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste In,08.09.2026,,186,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste In,09.09.2026,,230,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste Out,02.09.2026,,50,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste Out,03.09.2026,,295,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste Out,04.09.2026,,225,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste Out,05.09.2026,,225,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste Out,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste Out,07.09.2026,,193,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste Out,08.09.2026,,0,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Waste Out,09.09.2026,,200,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Balance Waste,02.09.2026,,9870,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Balance Waste,03.09.2026,,9699,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Balance Waste,04.09.2026,,9619,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Balance Waste,05.09.2026,,9505,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Balance Waste,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Balance Waste,07.09.2026,,9498,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Balance Waste,08.09.2026,,9684,,09.09.2026
+Mohali,ISWM,Jagatpura Plant,Processing Plant,Balance Waste,09.09.2026,,9714,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste In,02.09.2026,,36,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste In,03.09.2026,,17,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste In,04.09.2026,,39.5,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste In,05.09.2026,,25.5,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste In,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste In,07.09.2026,,9,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste In,08.09.2026,,12,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste In,09.09.2026,,25,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste Out,02.09.2026,,0,Nil all week,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste Out,03.09.2026,,0,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste Out,04.09.2026,,0,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste Out,05.09.2026,,0,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste Out,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste Out,07.09.2026,,0,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste Out,08.09.2026,,0,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Waste Out,09.09.2026,,0,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Balance Waste,02.09.2026,,1857,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Balance Waste,03.09.2026,,1874,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Balance Waste,04.09.2026,,1914,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Balance Waste,05.09.2026,,1940,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Balance Waste,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Balance Waste,07.09.2026,,1991,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Balance Waste,08.09.2026,,2003,,09.09.2026
+Mohali,ISWM,Shahimajra Plant,Processing Plant,Balance Waste,09.09.2026,,2028,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Total Teams,02.09.2026,,4,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Total Teams,03.09.2026,,4,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Total Teams,04.09.2026,,4,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Total Teams,05.09.2026,,4,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Total Teams,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Total Teams,07.09.2026,,4,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Total Teams,08.09.2026,,4,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Total Teams,09.09.2026,,4,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Working,02.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Working,03.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Working,04.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Working,05.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Working,06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Working,07.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Working,08.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Working,09.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Load Collected (kg),02.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Load Collected (kg),03.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Load Collected (kg),04.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Load Collected (kg),05.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Load Collected (kg),06.09.2026,,Sunday,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Load Collected (kg),07.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Load Collected (kg),08.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Patrol Teams,Load Collected (kg),09.09.2026,,0,,09.09.2026
+Mohali,ISWM,,Points,Industrial Area Ph-8,,,187,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Ph-9 Near H.P.,,,168,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Sec-67 City Park,,,127,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Ph-11 Near Bab White House,,,84,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Sec-77 Opp. Homeland,,,83,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Phase-3A,,,82,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Ph-10 Manav Mangal School,,,75,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Phase-6,,,37,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Pind Mohali Phase-1,,,36,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Sec-57,,,35,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Sector 80 Near Mohali Firni,,,32,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Mataur Sec-71,,,30,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,ISWM,,Points,Sec-69 Near Gurukul School,,,23,"Balance waste at RMC in tonnes, 09.09.2026",09.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,02.09.2026,139,178.60,,09.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,03.09.2026,145.48,162,,09.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,04.09.2026,139,173,,09.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,05.09.2026,145.48,150,,09.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,06.09.2026,,Sunday,Sunday,09.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,07.09.2026,139,176.80,,09.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,08.09.2026,145.48,182.70,,09.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Daily,Sweeping,09.09.2026,139,229.40,,09.09.2026
+Mohali,Mech Sweeping Main Roads,Main Roads,Machines,Mechanical Sweeping Machines,,4,4,,09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,B2B Collection (units),,109000,90-95%,Concessionaire collecting in all 13 slum areas (2 added last week),09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Daily Wards Collection,,60,60,,09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,B2B Rehri,,545,519,,09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Supervisors,,55,60,All mapped,09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,B2B Mini Tipper Vehicles,,166,92,MC 52 and concessionaire 40; all vehicles deployed,09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Secondary Collection Vehicles,,,22,MC 17 (of 15) and concessionaire 5,09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Patrol Teams,,2,7,,09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Rapid Action Teams,,3,2,RATs are working as collection vehicles,09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Daily Waste Collected (TPD),,173,0,"Waste blocking dumpsite weighbridge; 8,317.47 MT processed so far; 12,084.55 MT pending",09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Garbage Vulnerable Points,,176,88,176 geo-tagged; 88 touched regularly; 6 eliminated,09.09.2026
+Patiala,ISWM,ISWM 60 Wards,Status,Secondary Garbage Points,,17,17,4 compactor sites and 7 bin sites,09.09.2026
+Patiala,ISWM,,GVP,Total,03.09.2026,,170,,09.09.2026
+Patiala,ISWM,,GVP,Total,04.09.2026,,170,,09.09.2026
+Patiala,ISWM,,GVP,Total,05.09.2026,,170,,09.09.2026
+Patiala,ISWM,,GVP,Total,06.09.2026,,Weekly off,,09.09.2026
+Patiala,ISWM,,GVP,Total,07.09.2026,,170,,09.09.2026
+Patiala,ISWM,,GVP,Total,08.09.2026,,170,,09.09.2026
+Patiala,ISWM,,GVP,Total,09.09.2026,,170,,09.09.2026
+Patiala,ISWM,,GVP,Clear,03.09.2026,,85,,09.09.2026
+Patiala,ISWM,,GVP,Clear,04.09.2026,,80,,09.09.2026
+Patiala,ISWM,,GVP,Clear,05.09.2026,,84,,09.09.2026
+Patiala,ISWM,,GVP,Clear,06.09.2026,,Weekly off,,09.09.2026
+Patiala,ISWM,,GVP,Clear,07.09.2026,,80,,09.09.2026
+Patiala,ISWM,,GVP,Clear,08.09.2026,,111,,09.09.2026
+Patiala,ISWM,,GVP,Clear,09.09.2026,,89,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste In,03.09.2026,,NA,Incoming waste not weighed; weighbridge blocked,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste In,04.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste In,05.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste In,06.09.2026,,Weekly off,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste In,07.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste In,08.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste In,09.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste Out,03.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste Out,04.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste Out,05.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste Out,06.09.2026,,Weekly off,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste Out,07.09.2026,,22.325,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste Out,08.09.2026,,85.74,,09.09.2026
+Patiala,ISWM,,Processing Plant,Waste Out,09.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Processing Plant,Balance Waste,03.09.2026,,Dump issue,,09.09.2026
+Patiala,ISWM,,Processing Plant,Balance Waste,04.09.2026,,Dump issue,,09.09.2026
+Patiala,ISWM,,Processing Plant,Balance Waste,05.09.2026,,Dump issue,,09.09.2026
+Patiala,ISWM,,Processing Plant,Balance Waste,06.09.2026,,Weekly off,,09.09.2026
+Patiala,ISWM,,Processing Plant,Balance Waste,07.09.2026,,12170.29,,09.09.2026
+Patiala,ISWM,,Processing Plant,Balance Waste,08.09.2026,,12084.55,,09.09.2026
+Patiala,ISWM,,Processing Plant,Balance Waste,09.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Total Teams,03.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Total Teams,04.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Total Teams,05.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Total Teams,06.09.2026,,Weekly off,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Total Teams,07.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Total Teams,08.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Total Teams,09.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Working,03.09.2026,,6,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Working,04.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Working,05.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Working,06.09.2026,,Weekly off,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Working,07.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Working,08.09.2026,,7,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Working,09.09.2026,,10,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Teams on Strike,03.09.2026,,1,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Teams on Strike,04.09.2026,,0,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Teams on Strike,05.09.2026,,0,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Teams on Strike,06.09.2026,,Weekly off,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Teams on Strike,07.09.2026,,0,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Teams on Strike,08.09.2026,,0,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Teams on Strike,09.09.2026,,0,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Load Collected (kg),03.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Load Collected (kg),04.09.2026,,5490,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Load Collected (kg),05.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Load Collected (kg),06.09.2026,,Weekly off,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Load Collected (kg),07.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Load Collected (kg),08.09.2026,,NA,,09.09.2026
+Patiala,ISWM,,Patrol Teams,Load Collected (kg),09.09.2026,,5890,,09.09.2026
+Patiala,ISWM,,Points,Samania Gate,,100,100,Joint inspection 09.09.2026 — share of days cleared,09.09.2026
+Patiala,ISWM,,Points,Arya Samaj,,100,100,,09.09.2026
+Patiala,ISWM,,Points,23 No. Phatak,,100,100,,09.09.2026
+Patiala,ISWM,,Points,DCW,,100,100,,09.09.2026
+Patiala,ISWM,,Points,Focal Point,,100,100,,09.09.2026
+Patiala,ISWM,,Points,Old Bus Stand Flyover,,100,84,,09.09.2026
+Patiala,ISWM,,Points,MRF Center Focal Point,,100,84,,09.09.2026
+Patiala,ISWM,,Points,Sirhind Road Bypass,,100,67,,09.09.2026
+Patiala,ISWM,,Points,Rehdi Market,,100,67,,09.09.2026
+Patiala,ISWM,,Points,Model Town,,100,50,,09.09.2026
+Patiala,ISWM,,Points,Anardana Chowk,,100,50,,09.09.2026
+Patiala,ISWM,,Points,Kirpal Dairy,,100,50,,09.09.2026
+Patiala,ISWM,,Points,Old Sabzi Mandi,,100,50,,09.09.2026
+Patiala,ISWM,,Points,Lahori Gate,,100,50,,09.09.2026
+Patiala,ISWM,,Points,Gurbaksh Colony,,100,33,,09.09.2026
+Patiala,ISWM,,Points,Modi Mandir,,100,33,,09.09.2026
 </script>
 
 <script type="text/plain" id="seed-actions">
@@ -1617,8 +784,8 @@ const CE={Amritsar:"",Bathinda:"Sh. Rajinder Rai",Jalandhar:"Sh. Mukesh Garg",
   Ludhiana:"Sh. Ravinder Garg",Mohali:"Sh. Naresh Batta",Patiala:"Sh. Rajiv Sharma"};
 const SECTIONS=["Status","Daily","Machines","Processing Plant","Secondary Points","GVP","Patrol Teams","Points"];
 const CONFIG={SHEET_URL:"",RESPONSE_TAB:"Form Responses 1",
-  TABS:{Tenders:"city","PPT Tables":"city",Data:"city",Actions:"city",Norms:"city",Notices:"city",Scoring:"item"}};
-let D={tenders:[],data:[],legacy:[],"ppt tables":[],actions:[],norms:[],notices:[],scoring:[],responses:[]},LIVE=false,TAB="Overview",WEEK="";
+  TABS:{Tenders:"city",Data:"city",Actions:"city",Norms:"city",Notices:"city",Scoring:"item"}};
+let D={tenders:[],data:[],actions:[],norms:[],notices:[],scoring:[],responses:[]},LIVE=false,TAB="Overview",WEEK="";
 
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=v=>{const n=parseFloat(String(v==null?"":v).replace(/[^0-9.\-]/g,""));return isNaN(n)?0:n;};
@@ -1695,19 +862,92 @@ function loadSheet(url,tab,want,done){
   })();
 }
 function connect(url,done){
-  const names=Object.keys(CONFIG.TABS);let i=0,loaded=[],missing=[];
+  /* 1. The weekly entry workbook: one hidden Feed tab mirrors every city tab as text */
+  loadSheet(url,"Feed","tab",(ferr,frows)=>{
+    if(!ferr&&frows&&frows.length){
+      const o=parseEntry(feedToGrids(frows)),loaded=[];
+      ["tenders","data","actions","notices","scoring"].forEach(k=>{if(o[k].length){D[k]=o[k];}});
+      D.norms=[];deriveNorms();
+      loaded.push("weekly entry workbook ("+o.tenders.length+" tenders, "+o.data.length+" figures, "+o.actions.length+" actions)");
+      return loadSheet(url,CONFIG.RESPONSE_TAB,"city",(err,rows)=>{
+        if(!err&&rows&&rows.length){D.responses=rows;loaded.push("Form responses ("+rows.length+")");}
+        done(null,loaded,[]);});
+    }
+    connectTabs(url,done,ferr);
+  });
+}
+function connectTabs(url,done,ferr){
+  const names=Object.keys(CONFIG.TABS);let i=0,loaded=[],missing=[],why=[];
   (function next(){
     if(i<names.length){
       const tab=names[i++];
       return loadSheet(url,tab,CONFIG.TABS[tab],(err,rows)=>{
-        if(!err&&rows&&rows.length){D[tab==="Data"?"legacy":tab.toLowerCase()]=rows;loaded.push(tab);}else missing.push(tab);
+        if(!err&&rows&&rows.length){D[tab.toLowerCase()]=rows;loaded.push(tab);}else{missing.push(tab);if(err)why.push(tab+": "+err);}
         next();});
     }
     loadSheet(url,CONFIG.RESPONSE_TAB,"city",(err,rows)=>{
       if(!err&&rows&&rows.length){D.responses=rows;loaded.push("Form responses ("+rows.length+")");}
       else missing.push(CONFIG.RESPONSE_TAB);
+      if(!loaded.length)return done("Nothing loaded. "+(ferr?"Feed: "+ferr+" ":"")+(why[0]||"Check sharing."),loaded,missing);
       done(null,loaded,missing);});
   })();
+}
+
+/* ===== Weekly entry workbook (city tabs) -> board rows, read through the hidden Feed tab ===== */
+function feedToGrids(rows){
+  const g={};
+  rows.forEach(r=>{const t=r.tab;if(!t)return;(g[t]=g[t]||[]).push(
+    Array.from({length:34},(_,i)=>String(r["c"+(i+1)]==null?"":r["c"+(i+1)]).trim()));});
+  return g;
+}
+function parseEntry(g){
+  const out={tenders:[],data:[],actions:[],notices:[],scoring:[]};
+  const reviews=(g["Review Dates"]||[]).filter(r=>/^week/i.test(r[1])&&has(r[2])).map(r=>r[2])
+    .sort((a,b)=>dparse(a)-dparse(b));
+  const lastW=reviews.length?reviews[reviews.length-1]:"",prevW=reviews.length>1?reviews[reviews.length-2]:"";
+  const weekOf=d=>{const t=dparse(d);if(!t)return"";for(const w of reviews)if(dparse(w)>=t)return w;return"";};
+  const stages={};
+  CITIES.forEach(city=>{
+    const G=g[city];if(!G)return;
+    let wk=[],head=null;
+    G.forEach(r=>{
+      const k=r[0],p=k.split("|");
+      if(k==="weeks"){wk=r;return;}
+      if(k==="dailyhead"){head=r;return;}
+      const weekly=(fn)=>{for(let i=4;i<34;i++){const w=wk[i];if(has(w)&&has(r[i]))fn(w,r[i]);}};
+      if(p[0]==="tender"){
+        const at=w=>{let s="";for(let i=4;i<34;i++){if(has(wk[i])&&dparse(wk[i])<=dparse(w)&&has(r[i]))s=r[i];}return s;};
+        stages[city+"|"+p[1]+"|"+p[2]]={now:lastW?at(lastW):r[3],prev:prevW?at(prevW):"",remark:r[2]};
+      }else if(p[0]==="status"){
+        weekly((w,v)=>out.data.push({city,stream:"ISWM",package:p[1],section:"Status",metric:p[2],date:"",target:r[2],value:v,remarks:r[3],week:w}));
+      }else if(p[0]==="machine"){
+        weekly((w,v)=>out.data.push({city,stream:p[1],package:p[2],section:"Machines",metric:p[3],date:"",target:r[2],value:v,remarks:r[3],week:w}));
+      }else if(p[0]==="point"){
+        weekly((w,v)=>out.data.push({city,stream:"ISWM",package:"",section:"Points",metric:p[1],date:"",
+          target:/%/.test(p[2]||r[2])?"100":"",value:v,remarks:r[3],week:w}));
+      }else if(k==="action"&&has(r[1])){
+        out.actions.push({city,stream:r[5],item:r[1],owner:r[3],due:r[2],status:r[4]||"Open",notes:r[6]});
+      }else if(k==="notice"&&(has(r[1])||has(r[3]))){
+        out.notices.push({city,stream:r[5],vendor:r[1],type:r[3],date:r[2],amount_lakh:r[6],status:r[4],notes:r[7]});
+      }else if(k==="day"&&head){
+        const date=r[1].replace(/\s*\(.*\)\s*$/,""),w=weekOf(date);if(!w)return;
+        const sweep={};
+        for(let i=2;i<34;i++){const h=head[i];if(!h)continue;const q=h.split("|");
+          if(q[0]==="Daily"){const sk=q[1]+"|"+q[2];(sweep[sk]=sweep[sk]||{stream:q[1],package:q[2]})[q[3]]=r[i];}
+          else if(has(r[i]))out.data.push({city,stream:q[1]||"ISWM",package:q[2]||"",section:q[0],metric:q[3],date,target:"",value:r[i],remarks:"",week:w});}
+        Object.values(sweep).forEach(s=>{if(has(s.achieved)||has(s.remarks))
+          out.data.push({city,stream:s.stream,package:s.package,section:"Daily",metric:"Sweeping",date,
+            target:s.target||"",value:has(s.achieved)?s.achieved:"Not reported",remarks:s.remarks||"",week:w});});
+      }
+    });
+  });
+  (g["Setup"]||[]).forEach(r=>{
+    if(r[0]==="tenderinfo"){const st=stages[r[1]+"|"+r[2]+"|"+r[3]]||{};
+      out.tenders.push({city:r[1],stream:r[2],package:r[3],concessionaire:r[4],status:st.now||"",value:r[5],
+        l1_rate:r[6],loa:r[7],ie:r[8],prev_status:st.prev||"",remarks:has(st.remark)?st.remark:r[9]});}
+    else if(r[0]==="scoring")out.scoring.push({item:r[1],value:r[2],notes:r[3]});
+  });
+  return out;
 }
 
 /* ================= week handling ================= */
@@ -1816,161 +1056,6 @@ function formToRows(resp){
     }
   });
   return out;
-}
-/* ================= "PPT Tables" tab -> long rows =================
-   One tab that mirrors the weekly review deck. Each PPT table is pasted as it is,
-   with four tag columns in front: Week ending | City | Table | Package, then C1..C12.
-   The header row of the PPT table is pasted too; it tells the parser which column is which. */
-const PPT_COLS=12;
-const PARAM_ALIAS=[[/rehri/i,"B2B Rehri"],[/mini tipper/i,"B2B Mini Tipper Vehicles"],[/^b2b trolley|^trolley/i,"B2B Trolley"],
-  [/b2b collection|waste generators/i,"B2B Collection (units)"],[/daily wards/i,"Daily Wards Collection"],
-  [/secondary collection vehicle/i,"Secondary Collection Vehicles"],[/waste collector/i,"Waste Collectors"],
-  [/supervisor/i,"Supervisors"],[/patrol/i,"Patrol Teams"],[/rapid action/i,"Rapid Action Teams"],
-  [/waste collected/i,"Daily Waste Collected (TPD)"],[/waste processed/i,"Daily Waste Processed (TPD)"],
-  [/vulnerable|^gvps?\b/i,"Garbage Vulnerable Points"],[/secondary garbage/i,"Secondary Garbage Points"],
-  [/qr code|nfc/i,"QR Code/NFC Installation"],[/command centre|complaint/i,"Command Centre"],
-  [/drain silt|sweeping waste|road sweeping &/i,"Drain Silt & Sweeping Waste"]];
-const isDateCell=s=>/\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}/.test(String(s==null?"":s));
-const pcell=v=>String(v==null?"":v).replace(/•/g,"").replace(/\s+/g," ").replace(/^[\s\/]+|[\s\/]+$/g,"").trim();
-const leadNum=v=>{const m=String(v==null?"":v).replace(/(\d),(?=\d)/g,"$1").match(/-?\d+(\.\d+)?/);return m?m[0]:"";};
-const startsNum=v=>/^-?[\d,]+(\.\d+)?(\s|$|[a-z%])/i.test(String(v).trim());
-const titleWord=v=>/^[A-Z]{2,3}$/.test(v)?v:v.charAt(0).toUpperCase()+v.slice(1).toLowerCase();
-const capWords=v=>String(v).replace(/(^|[\s(\-\/])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
-const OFFDAY=/week\s*off|weekly off|sunday|holiday/i;
-function tableKind(t){t=String(t||"").toLowerCase();
-  if(/status/.test(t))return"Status";if(/sweep/.test(t))return"Sweeping";if(/machine/.test(t))return"Machines";
-  if(/gvp/.test(t))return"GVP";if(/patrol/.test(t))return"Patrol Teams";
-  if(/point-?wise|^points|joint inspection|rmc/.test(t))return"Points";
-  if(/secondary/.test(t))return"Secondary Points";if(/plant|dump|processing/.test(t))return"Processing Plant";return"";}
-function pptStream(table,city,pack){
-  if(/internal/i.test(table))return"Mech Sweeping Internal Roads";
-  if(/main/i.test(table))return"Mech Sweeping Main Roads";
-  const t=D.tenders.find(x=>x.city===city&&x.package===pack);return t?t.stream:"Mech Sweeping Main Roads";}
-const pureNum=v=>/^-?\d+(\.\d+)?$/.test(String(v).trim());
-function normExact(city,pack,metric){const n=D.norms.find(x=>x.city===city&&(x.package||"")===(pack||"")&&x.metric===metric);return n?n.target:"";}
-function canonParam(p){p=pcell(p);for(const a of PARAM_ALIAS)if(a[0].test(p))return a[1];return p;}
-function statusVal(v){
-  v=pcell(v);if(!v||/^[—–-]+$/.test(v))return"";
-  const np=v.replace(/\([^)]*\)/g," ");
-  if(/\b(con|conc|mc)\b/i.test(np)&&!/%/.test(v)){
-    const ns=np.replace(/(\d),(?=\d)/g,"$1").match(/\d+(\.\d+)?/g)||[];return String(ns.reduce((s,x)=>s+parseFloat(x),0));}
-  if(/%/.test(v))return v.replace(/\s*covered\s*/i,"").replace(/\s+/g,"");
-  return v.replace(/(\d),(?=\d)/g,"$1");
-}
-function dayMetric(kind,label){const l=String(label).toLowerCase();
-  if(kind==="GVP"){if(/not\s*clear/.test(l))return"";if(/elimin/.test(l))return"Eliminated";
-    if(/clear/.test(l))return"Clear";if(/total/.test(l))return"Total";return"";}
-  if(kind==="Patrol Teams"){if(/load/.test(l))return"Load Collected (kg)";if(/strike|break/.test(l))return"Teams on Strike";
-    if(/total/.test(l))return"Total Teams";if(/work/.test(l))return"Working";return"";}
-  if(/balance/.test(l))return"Balance Waste";if(/out/.test(l))return"Waste Out";if(/\bin\b/.test(l))return"Waste In";return"";}
-function dayVal(metric,v){
-  v=pcell(v);if(!v)return"";
-  if(/^(nil|[—–-]+)$/i.test(v))return"0";
-  if(/^load/i.test(metric)){const n=parseFloat(leadNum(v));if(isNaN(n))return titleWord(v);
-    if(/ton|\d\s*t\b|\d\s*on\b/i.test(v)||(!/kg/i.test(v)&&n<=50))return String(Math.round(n*1000));return String(n);}
-  if(startsNum(v))return leadNum(v);
-  return titleWord(v);
-}
-function pptToRows(rows){
-  const out=[];
-  const groups=[];let cur=null;
-  rows.forEach(r=>{
-    const wk=ddmmyyyy(g(r,"Week ending")||g(r,"Week")),city=g(r,"City"),table=g(r,"Table"),pack=g(r,"Package");
-    const c=[];for(let i=1;i<=PPT_COLS;i++)c.push(pcell(r["c"+i]));
-    if(!city||!table||!c.some(x=>x))return;
-    const k=[wk,city,table,pack].join("|");
-    if(!cur||cur.k!==k){cur={k:k,wk:wk,city:city,table:table,pack:pack,rows:[]};groups.push(cur);}
-    cur.rows.push(c);
-  });
-  groups.forEach(G=>{
-    const kind=tableKind(G.table);
-    const push=(stream,section,metric,date,target,value,remarks,pack)=>{
-      if(!metric||String(value).trim()==="")return;
-      out.push({city:G.city,stream:stream,package:pack==null?G.pack:pack,section:section,metric:metric,date:date||"",
-        target:String(target==null?"":target),value:String(value),remarks:remarks||"",week:G.wk});};
-    if(kind==="Status"){
-      let iReq=1,iRem=-1,iVal=[2,3,4];
-      G.rows.forEach(c=>{
-        if(/^parameter/i.test(c[0])){
-          iReq=c.findIndex(x=>/required|norm|rfp/i.test(x));if(iReq<0)iReq=1;
-          iRem=c.findIndex(x=>/remark|note|action/i.test(x));
-          iVal=c.map((x,i)=>isDateCell(x)||/^value|reported|latest|this week/i.test(x)?i:-1).filter(i=>i>=0);
-          if(!iVal.length)iVal=c.map((x,i)=>i).filter(i=>i>iReq&&i!==iRem&&has(c[i]));
-          return;}
-        const metric=canonParam(c[0]);if(!metric)return;
-        let val="";for(let j=iVal.length-1;j>=0;j--){const v=statusVal(c[iVal[j]]);if(v){val=v;break;}}
-        if(!val)return;
-        const req=statusVal(c[iReq]);
-        const tgt=pureNum(req)&&+req>0?req:(normExact(G.city,G.pack,metric)||(startsNum(req)?leadNum(req):""));
-        push("ISWM","Status",metric,"",tgt,val,iRem>=0?c[iRem].replace(/\s\/\s/g,"; "):"");
-      });
-    }else if(kind==="Sweeping"){
-      const st=pptStream(G.table,G.city,G.pack);
-      let iD=0,iT=1,iA=2,iR=3,last="";
-      G.rows.forEach(c=>{
-        if(c.some(x=>/target/i.test(x))&&c.some(x=>/achiev/i.test(x))){
-          iT=c.findIndex(x=>/target/i.test(x));iA=c.findIndex(x=>/achiev/i.test(x));
-          iR=c.findIndex(x=>/remark|reason/i.test(x));const d=c.findIndex(x=>/date/i.test(x));iD=d<0?0:d;return;}
-        if(!isDateCell(c[iD]))return;
-        const date=ddmmyyyy(c[iD].match(/\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}/)[0]);
-        const tgt=c[iT]||"",ach=c[iA]||"",rem=iR>=0?c[iR]||"":"";
-        let tn=startsNum(tgt)?leadNum(tgt):"";
-        if(!tn&&last&&startsNum(ach)&&!OFFDAY.test(tgt))tn=last;
-        if(tn)last=tn;
-        const off=(tgt+" "+ach+" "+rem).match(OFFDAY);
-        if(off&&!(parseFloat(leadNum(ach))>0)){push(st,"Daily","Sweeping",date,"",titleWord(off[0]),rem||titleWord(off[0]));return;}
-        if(startsNum(ach)){push(st,"Daily","Sweeping",date,tn,leadNum(ach),rem);return;}
-        if(tn&&(ach||rem)&&!/^[—–-]+$/.test(ach))push(st,"Daily","Sweeping",date,tn,"0",rem||titleWord(ach));
-      });
-    }else if(kind==="Machines"){
-      const st=pptStream(G.table,G.city,G.pack);
-      let iR=1,iDep=2,iP=-1,headName="";
-      G.rows.forEach(c=>{
-        if(c.some(x=>/rfp/i.test(x))&&c.some(x=>/deploy/i.test(x))){
-          iR=c.findIndex(x=>/rfp/i.test(x));iDep=c.findIndex(x=>/^deployed$|^deployed\b/i.test(x));if(iDep<0)iDep=iR+1;
-          iP=c.findIndex(x=>/pending/i.test(x));
-          headName=/^machines?$/i.test(c[0])?"":capWords(c[0].toLowerCase().replace(/\s*\/\s*/g," "));return;}
-        let name=c[0]?capWords(c[0].replace(/\([^)]*\)/g,"").trim()):headName;
-        if(!name)return;
-        const dep=c[iDep]||"";if(!dep)return;
-        const p=iP>=0?c[iP]:"";
-        const rf=pcell(c[iR]).replace(/(\d),(?=\d)/g,"$1");const tgt=pureNum(rf)?rf:(normExact(G.city,G.pack,name)||leadNum(rf));
-        push(st,"Machines",name,"",tgt,startsNum(dep)?leadNum(dep):dep,
-          p&&!/^[0—–-]+$/.test(p)?(startsNum(p)&&!/by|\d{2}\.\d{2}/i.test(p)?leadNum(p)+" pending":p):"");
-      });
-    }else if(kind==="Points"){
-      G.rows.forEach(c=>{
-        const loc=c[2],v=c[3];
-        if(!loc||!v||/location/i.test(loc)||/^total/i.test(c[0])||/transfer station/i.test(v))return;
-        const name=capWords(loc.replace(/,/g,"").replace(/\s+/g," "));
-        if(/%|days?\s*cleared|all days/i.test(v)){
-          const m=v.match(/(\d+)\s*out of\s*(\d+)/i);
-          const pct=m?Math.round(+m[1]/+m[2]*100):/all days/i.test(v)?100:parseFloat(leadNum(v));
-          if(isNaN(pct))return;
-          push("ISWM","Points",name,"","100",String(pct),v,"");
-        }else if(startsNum(v))push("ISWM","Points",name,"","",leadNum(v),"Balance waste at RMC in tonnes","");
-      });
-    }else if(kind){
-      let dates=[],iRem=-1;
-      G.rows.forEach(c=>{
-        if(c.filter(isDateCell).length>=2||(/date|tracking|cleared|status/i.test(c[0])&&c.slice(1).some(isDateCell))){
-          dates=c.map(x=>isDateCell(x)?ddmmyyyy(x.match(/\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}/)[0]):"");
-          iRem=c.findIndex(x=>/remark|note/i.test(x));return;}
-        const metric=dayMetric(kind,c[0]);if(!metric||!dates.length)return;
-        dates.forEach((d,i)=>{if(!d||i===0)return;const v=dayVal(metric,c[i]);
-          if(v!=="")push("ISWM",kind,metric,d,"",v,iRem>=0?c[iRem]:"",kind==="Processing Plant"?G.pack:"");});
-      });
-    }
-  });
-  return out;
-}
-/* weekly figures = old Data tab (if any) + PPT Tables; a later row for the same figure wins */
-function rebuildData(){
-  if(D._tview&&D.tenders===D._tview)D.tenders=D.tendersAll;
-  const key=r=>[r.city,r.stream,r.package,r.section,r.metric,r.date,r.week].join("|");
-  const seen={};
-  D.legacy.concat(pptToRows(D["ppt tables"]||[])).forEach(r=>{seen[key(r)]=r;});
-  D.data=Object.keys(seen).map(k=>seen[k]);
 }
 /* ================= display helpers ================= */
 const band=p=>p>=90?"green":p>=70?"teal":p>=40?"amber":"red";
@@ -2623,17 +1708,6 @@ function renderCity(c){
       (e.week?'<span style="color:var(--green);font-weight:600">+'+e.week+' this week</span>':'<span style="color:var(--soft)">none this week</span>')+
       '</td><td></td>':'')+'<td class="rm">Permanent removals to date</td></tr>';
     h+='</tbody></table></div>';
-    if(multi){
-      const wks=allWeeks();
-      h+='<div class="sub-h">Week by week &mdash; September to October</div><div class="tw"><table class="dt"><thead><tr><th>Measure</th>'+
-        wks.map(w=>'<th class="num"'+(w===WEEK?' style="background:var(--tint,#eef2f8)"':'')+'>'+esc(w.slice(0,5))+'</th>').join("")+'</tr></thead><tbody>';
-      Object.keys(METRICFN).forEach(k=>{
-        const sr=series(c,k);if(!sr.some(x=>x.pct!=null))return;
-        h+='<tr><td>'+esc(k)+'</td>'+sr.map(x=>'<td class="num"'+(x.w===WEEK?' style="font-weight:700;background:var(--tint,#eef2f8)"':'')+'>'+
-          (x.pct==null?'<span style="color:var(--soft)">&mdash;</span>':'<span class="dot d-'+band(x.pct)+'"></span>'+Math.round(x.pct)+'%')+'</td>').join("")+'</tr>';
-      });
-      h+='</tbody></table></div><p class="empty">Each column is that week\u2019s review deck. A dash means the deck had no figures for it that week. The highlighted column is the week selected above.</p>';
-    }
     const ps=packageScores(c);
     if(ps.length>1){
       h+='<div class="sub-h">By ISWM package &mdash; deployment against norm, size-weighted</div>';
@@ -2700,31 +1774,12 @@ function renderWeekBar(){
     '</div>';
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>{WEEK=b.dataset.wk;render();});
 }
-/* ================= tender stage as on the selected week =================
-   Tenders.history = "02.09.2026: Termination under process; 09.10.2026: Terminated".
-   Each week shows the stage in force on that date; prev_status is the stage at the week before. */
-function tenderHist(t){
-  return String(t.history||"").split(/[;\n]/).map(x=>{const m=x.match(/(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})\s*[:\-\u2013]\s*(.+)/);
-    return m?{d:dparse(m[1]),s:m[2].trim()}:null;}).filter(Boolean).sort((a,b)=>a.d-b.d);
-}
-function tendersForWeek(all,wk,pw){
-  const at=(h,w)=>{if(!w)return h[h.length-1];const lim=dparse(w);let r=null;h.forEach(e=>{if(e.d<=lim)r=e;});return r;};
-  return all.map(t=>{
-    const h=tenderHist(t);if(!h.length)return t;
-    if(has(t.status)&&h[h.length-1].s!==t.status)h.push({d:Math.max(h[h.length-1].d,dparse(allWeeks().slice(-1)[0]||"")),s:t.status});
-    const cur=at(h,wk);if(!cur)return null;
-    const pv=pw?at(h,pw):null;
-    return Object.assign({},t,{status:cur.s,prev_status:pv?pv.s:cur.s});
-  }).filter(Boolean);
-}
 function render(){
   const wk=allWeeks();
   if(!WEEK||wk.indexOf(WEEK)<0)WEEK=wk.length?wk[wk.length-1]:"";
-  if(D.tenders!==D._tview)D.tendersAll=D.tenders;
-  D.tenders=D._tview=tendersForWeek(D.tendersAll,WEEK,prevWeek());
   Object.keys(VCACHE).forEach(k=>delete VCACHE[k]);
   renderWeekBar();
-  document.getElementById("asof").textContent=WEEK||"\u2014";
+  document.getElementById("asof").textContent=LIVE?(WEEK||"Live"):"9 Sept 2026";
   document.getElementById("srcline").textContent=LIVE?"connected sheet":"seeded data";
   const names=["Overview","Vendor Health"].concat(CITIES);
   if(names.indexOf(TAB)<0)TAB="Overview";
@@ -2767,15 +1822,12 @@ function mergeResponses(){
 }
 function boot(){
   D.tenders=parseCSV(document.getElementById("seed-tenders").textContent);
-  D.legacy=parseCSV(document.getElementById("seed-data").textContent);
-  D["ppt tables"]=parseCSV(document.getElementById("seed-ppt").textContent);
-  D.norms=parseCSV(document.getElementById("seed-norms").textContent);
+  D.data=parseCSV(document.getElementById("seed-data").textContent);
   D.actions=parseCSV(document.getElementById("seed-actions").textContent);
   D.notices=parseCSV(document.getElementById("seed-notices").textContent);
   D.scoring=parseCSV(document.getElementById("seed-scoring").textContent);
-  rebuildData();
   deriveNorms();
-  if(CONFIG.SHEET_URL)return connect(CONFIG.SHEET_URL,()=>{LIVE=true;rebuildData();mergeResponses();render();});
+  if(CONFIG.SHEET_URL)return connect(CONFIG.SHEET_URL,()=>{LIVE=true;mergeResponses();render();});
   render();
 }
 document.getElementById("loadlink").onclick=function(){
@@ -2784,7 +1836,7 @@ document.getElementById("loadlink").onclick=function(){
   msg.textContent="Connecting\u2026";
   connect(url,(err,loaded,missing)=>{
     if(err||!loaded.length){msg.textContent=err||"Nothing loaded. Check tab names and sharing.";return;}
-    LIVE=true;rebuildData();mergeResponses();render();
+    LIVE=true;mergeResponses();render();
     msg.textContent="Connected. Loaded: "+loaded.join(", ")+"."+
       (missing.length?" Not found, seed kept: "+missing.join(", ")+".":"");
   });
