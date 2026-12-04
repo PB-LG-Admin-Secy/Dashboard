@@ -917,7 +917,8 @@ function parseEntry(g){
       const weekly=(fn)=>{for(let i=4;i<34;i++){const w=wk[i];if(has(w)&&has(r[i]))fn(w,r[i]);}};
       if(p[0]==="tender"){
         const at=w=>{let s="";for(let i=4;i<34;i++){if(has(wk[i])&&dparse(wk[i])<=dparse(w)&&has(r[i]))s=r[i];}return s;};
-        stages[city+"|"+p[1]+"|"+p[2]]={now:lastW?at(lastW):r[3],prev:prevW?at(prevW):"",remark:r[2]};
+        stages[city+"|"+p[1]+"|"+p[2]]={now:lastW?at(lastW):r[3],prev:prevW?at(prevW):"",remark:r[2],
+          hist:reviews.map(w=>({w:w,s:at(w)}))};
       }else if(p[0]==="status"){
         weekly((w,v)=>out.data.push({city,stream:"ISWM",package:p[1],section:"Status",metric:p[2],date:"",target:r[2],value:v,remarks:r[3],week:w}));
       }else if(p[0]==="machine"){
@@ -944,7 +945,7 @@ function parseEntry(g){
   (g["Setup"]||[]).forEach(r=>{
     if(r[0]==="tenderinfo"){const st=stages[r[1]+"|"+r[2]+"|"+r[3]]||{};
       out.tenders.push({city:r[1],stream:r[2],package:r[3],concessionaire:r[4],status:st.now||"",value:r[5],
-        l1_rate:r[6],loa:r[7],ie:r[8],prev_status:st.prev||"",remarks:has(st.remark)?st.remark:r[9]});}
+        l1_rate:r[6],loa:r[7],ie:r[8],prev_status:st.prev||"",remarks:has(st.remark)?st.remark:r[9],_hist:st.hist||null});}
     else if(r[0]==="scoring")out.scoring.push({item:r[1],value:r[2],notes:r[3]});
   });
   return out;
@@ -1774,10 +1775,22 @@ function renderWeekBar(){
     '</div>';
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>{WEEK=b.dataset.wk;render();});
 }
+/* tender stage as it stood at the selected review week (entry workbook only) */
+function tendersAtWeek(){
+  const t0=dparse(WEEK);
+  D.tenders.forEach(t=>{
+    if(!t._hist||!t._hist.length)return;
+    const upto=WEEK?t._hist.filter(x=>dparse(x.w)<=t0):t._hist;
+    if(!upto.length){t.status="";t.prev_status="";return;}
+    t.status=upto[upto.length-1].s;
+    t.prev_status=upto.length>1?upto[upto.length-2].s:"";
+  });
+}
 function render(){
   const wk=allWeeks();
   if(!WEEK||wk.indexOf(WEEK)<0)WEEK=wk.length?wk[wk.length-1]:"";
   Object.keys(VCACHE).forEach(k=>delete VCACHE[k]);
+  tendersAtWeek();
   renderWeekBar();
   document.getElementById("asof").textContent=LIVE?(WEEK||"Live"):"9 Sept 2026";
   document.getElementById("srcline").textContent=LIVE?"connected sheet":"seeded data";
@@ -1827,7 +1840,7 @@ function boot(){
   D.notices=parseCSV(document.getElementById("seed-notices").textContent);
   D.scoring=parseCSV(document.getElementById("seed-scoring").textContent);
   deriveNorms();
-  if(CONFIG.SHEET_URL)return connect(CONFIG.SHEET_URL,()=>{LIVE=true;mergeResponses();render();});
+  if(CONFIG.SHEET_URL)return connect(CONFIG.SHEET_URL,()=>{LIVE=true;WEEK="";mergeResponses();render();});
   render();
 }
 document.getElementById("loadlink").onclick=function(){
@@ -1836,7 +1849,7 @@ document.getElementById("loadlink").onclick=function(){
   msg.textContent="Connecting\u2026";
   connect(url,(err,loaded,missing)=>{
     if(err||!loaded.length){msg.textContent=err||"Nothing loaded. Check tab names and sharing.";return;}
-    LIVE=true;mergeResponses();render();
+    LIVE=true;WEEK="";mergeResponses();render();
     msg.textContent="Connected. Loaded: "+loaded.join(", ")+"."+
       (missing.length?" Not found, seed kept: "+missing.join(", ")+".":"");
   });
