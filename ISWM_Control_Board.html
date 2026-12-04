@@ -133,42 +133,7 @@ a.vl{color:var(--dark);font-weight:600;text-decoration:none}a.vl:hover{text-deco
   <div class="sub">Weekly Control Board &middot; Six Municipal Corporations</div>
 </div>
 
-<details class="cx" id="connect"><summary>Connect sheet</summary><div class="cb">
-  <div class="rowf">
-    <input id="linkbox" type="url" placeholder="Paste the Google Sheet link">
-    <button id="loadlink" class="btn" type="button">Connect</button>
-  </div>
-  <p class="msg" id="cmsg">Share the sheet as <b>Anyone with the link &middot; Viewer</b>. It reads the weekly entry workbook through its hidden <code>Feed</code> tab
-    (or, failing that, flat tabs <code>Tenders</code>, <code>Data</code>, <code>Actions</code>, <code>Notices</code>, <code>Scoring</code>).</p>
-</div></details>
 
-<details class="cx" id="howto"><summary>How to update the data</summary><div class="cb">
-  <div class="rowf">
-    <button class="btn alt" data-dl="tenders" type="button">Download Tenders.csv</button>
-    <button class="btn alt" data-dl="data" type="button">Download Data.csv</button>
-    <button class="btn alt" data-dl="actions" type="button">Download Actions.csv</button>
-    <button class="btn alt" data-dl="notices" type="button">Download Notices.csv</button>
-    <button class="btn alt" data-dl="scoring" type="button">Download Scoring.csv</button>
-  </div>
-  <p><b>The MCs fill a Google Form. You do not enter weekly figures at all.</b></p>
-  <div class="steps">
-    <p class="step">Upload the data workbook to Drive and open it as a Google Sheet.</p>
-    <p class="step">Build the form from the build sheet, and point its responses at that same spreadsheet. It creates a tab called <code>Form Responses 1</code>.</p>
-    <p class="step">Share the sheet as <b>Anyone with the link &middot; Viewer</b> and paste the link into <b>Connect sheet</b> above.</p>
-    <p class="step">Send each MC its own pre-filled form link, so the city is already set and cannot be picked wrongly.</p>
-    <p class="step">That is it. Submissions land in the sheet and this board reshapes them on load &mdash; no script to run, nothing to copy across.</p>
-  </div>
-  <p>You keep only three tabs by hand: <code>Tenders</code> (one row per package), <code>Norms</code> (the required figure for each parameter, which is why the form asks the MC only for the actual) and <code>Actions</code>. The <code>Data</code> tab is historical seed &mdash; leave it alone.</p>
-  <div class="tw" style="margin-top:8px"><table class="dt"><thead><tr><th>Form section</th><th>Filled</th><th>Becomes</th></tr></thead><tbody>
-    <tr><td>Daily sweeping</td><td>Daily, per package</td><td>Km achieved against target, and the sweeping dial</td></tr>
-    <tr><td>ISWM weekly status</td><td>Weekly, per package</td><td>Door-to-door coverage and fleet &amp; manpower</td></tr>
-    <tr><td>Weekly sanitation report</td><td>Weekly, per plant</td><td>Plant balance, GVPs cleared, patrol teams</td></tr>
-    <tr><td>Machines deployed</td><td>When it changes</td><td>Machine deployment against RFP</td></tr>
-    <tr><td>Tender stage update</td><td>When it moves</td><td>The status pill on the tender tables</td></tr>
-  </tbody></table></div>
-  <p><b>New in this version.</b> <code>Tenders</code> has two extra columns: <code>ie</code> (Independent Engineer status) and <code>prev_status</code> (stage at the last review, used for &lsquo;Changes since last review&rsquo;). A new optional tab <code>Notices</code> (city, stream, vendor, type, date, amount_lakh, status, notes) feeds the Vendor Health Card, and a tab <code>Scoring</code> (item, value) sets how vendors are scored. In the Data tab, a GVP row with metric <code>Eliminated</code> records permanent removals, and day rows may carry text such as <i>Sunday</i> or <i>Rain</i> as the value. The form can add an optional question <i>GVPs eliminated</i> and, for tenders, <i>Independent Engineer</i>.</p>
-  <p><b>History comes free.</b> Every submission carries its week ending date, so a new week appears as a button in the <b>Week ending</b> bar, and once two weeks exist each city panel grows a &lsquo;Since last week&rsquo; column and a trend line. Nothing is ever overwritten &mdash; a resubmission for the same week and figure simply replaces that one value.</p>
-</div></details>
 
 <div class="tabs" id="tabs" role="tablist"></div>
 <div id="weekbar"></div>
@@ -783,7 +748,7 @@ const SHORT={"ISWM":"ISWM","Mech Sweeping Main Roads":"Sweeping \u2014 Main","Me
 const CE={Amritsar:"",Bathinda:"Sh. Rajinder Rai",Jalandhar:"Sh. Mukesh Garg",
   Ludhiana:"Sh. Ravinder Garg",Mohali:"Sh. Naresh Batta",Patiala:"Sh. Rajiv Sharma"};
 const SECTIONS=["Status","Daily","Machines","Processing Plant","Secondary Points","GVP","Patrol Teams","Points"];
-const CONFIG={SHEET_URL:"",RESPONSE_TAB:"Form Responses 1",
+const CONFIG={SHEET_URL:"https://docs.google.com/spreadsheets/d/1Wza_aR94JYAcZHg58rvlzEPaUZv3ePa5CWPZk14uSsI/edit",RESPONSE_TAB:"Form Responses 1",
   TABS:{Tenders:"city",Data:"city",Actions:"city",Norms:"city",Notices:"city",Scoring:"item"}};
 let D={tenders:[],data:[],actions:[],norms:[],notices:[],scoring:[],responses:[]},LIVE=false,TAB="Overview",WEEK="";
 
@@ -1793,7 +1758,7 @@ function render(){
   tendersAtWeek();
   renderWeekBar();
   document.getElementById("asof").textContent=LIVE?(WEEK||"Live"):"9 Sept 2026";
-  document.getElementById("srcline").textContent=LIVE?"connected sheet":"seeded data";
+  document.getElementById("srcline").textContent=SRC;
   const names=["Overview","Vendor Health"].concat(CITIES);
   if(names.indexOf(TAB)<0)TAB="Overview";
   document.getElementById("tabs").innerHTML=names.map(n=>
@@ -1833,31 +1798,38 @@ function mergeResponses(){
   const keep=D.data.filter(r=>!seen[key(r)]);
   D.data=keep.concat(Object.keys(seen).map(k=>seen[k]));
 }
-function boot(){
+const CACHE_KEY="iswm_board_cache_v1";
+function saveCache(){
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify({at:Date.now(),D:{tenders:D.tenders,data:D.data,actions:D.actions,
+    notices:D.notices,scoring:D.scoring,norms:D.norms,responses:D.responses}}));}catch(e){}
+}
+function readCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");return c&&c.D&&c.D.data?c:null;}catch(e){return null;}}
+const stamp=t=>new Date(t).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+let SRC="";
+function setSrc(t){SRC=t;document.getElementById("srcline").textContent=t;}
+function loadSeed(){
   D.tenders=parseCSV(document.getElementById("seed-tenders").textContent);
   D.data=parseCSV(document.getElementById("seed-data").textContent);
   D.actions=parseCSV(document.getElementById("seed-actions").textContent);
   D.notices=parseCSV(document.getElementById("seed-notices").textContent);
   D.scoring=parseCSV(document.getElementById("seed-scoring").textContent);
-  deriveNorms();
-  if(CONFIG.SHEET_URL)return connect(CONFIG.SHEET_URL,()=>{LIVE=true;WEEK="";mergeResponses();render();});
-  render();
+  D.norms=[];deriveNorms();
 }
-document.getElementById("loadlink").onclick=function(){
-  const url=document.getElementById("linkbox").value.trim(),msg=document.getElementById("cmsg");
-  if(!url){msg.textContent="Paste the Google Sheet link first.";return;}
-  msg.textContent="Connecting\u2026";
-  connect(url,(err,loaded,missing)=>{
-    if(err||!loaded.length){msg.textContent=err||"Nothing loaded. Check tab names and sharing.";return;}
-    LIVE=true;WEEK="";mergeResponses();render();
-    msg.textContent="Connected. Loaded: "+loaded.join(", ")+"."+
-      (missing.length?" Not found, seed kept: "+missing.join(", ")+".":"");
+function boot(){
+  /* 1. show the last data loaded from the sheet straight away, so nothing disappears while Google replies */
+  const c=readCache();
+  if(c){Object.assign(D,c.D);LIVE=true;WEEK="";render();setSrc("refreshing… (saved copy of "+stamp(c.at)+")");}
+  else{document.getElementById("pages").innerHTML='<p class="empty" style="padding:40px 0;text-align:center">Loading the latest data from the sheet…</p>';}
+  /* 2. always pull the full sheet on every page load */
+  connect(CONFIG.SHEET_URL,(err,loaded)=>{
+    if(err||!loaded||!loaded.length){
+      if(c){Object.assign(D,c.D);LIVE=true;render();
+        setSrc("sheet not reachable — showing data saved on "+stamp(c.at));}
+      else{loadSeed();LIVE=false;render();setSrc("sheet not reachable — showing sample data. "+(err||""));}
+      return;}
+    LIVE=true;WEEK="";mergeResponses();render();saveCache();setSrc("live from sheet · updated "+stamp(Date.now()));
   });
-};
-document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{
-  const k=b.dataset.dl;
-  download(k.charAt(0).toUpperCase()+k.slice(1)+".csv",toCSV(D[k]));
-});
+}
 boot();
 </script>
 </body></html>
