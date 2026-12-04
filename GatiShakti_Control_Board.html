@@ -139,27 +139,7 @@ details.names p{margin:4px 0 0;line-height:1.7}
   <div class="sub">State Master Plan Portal &middot; 166 Urban Local Bodies &middot; 24 Layers</div>
 </div>
 
-<details class="cx" id="connect"><summary>Connect sheet</summary><div class="cb">
-  <div class="rowf">
-    <input id="linkbox" type="url" placeholder="Paste the Google Sheet link">
-    <button id="loadlink" class="btn" type="button">Connect</button>
-  </div>
-  <p class="msg" id="cmsg">Share the sheet as <b>Anyone with the link &middot; Viewer</b>. Tabs read:
-    <code>ULBs</code>, <code>Layers</code>, <code>Progress</code>, <code>Actions</code>, <code>Scoring</code> and the form&rsquo;s <code>Form Responses 1</code>.</p>
-</div></details>
 
-<details class="cx" id="howto"><summary>How to update the data</summary><div class="cb">
-  <div class="rowf">
-    <button class="btn alt" data-dl="ulbs" type="button">Download ULBs.csv</button>
-    <button class="btn alt" data-dl="layers" type="button">Download Layers.csv</button>
-    <button class="btn alt" data-dl="progress" type="button">Download Progress.csv</button>
-    <button class="btn alt" data-dl="actions" type="button">Download Actions.csv</button>
-    <button class="btn alt" data-dl="scoring" type="button">Download Scoring.csv</button>
-  </div>
-  <p><b>ULBs report through the Google Form.</b> They pick their district, their ULB and the layer, then the status and the quantities. The review date is filled in by the sheet.</p>
-  <p><b>HQ keeps three tabs by hand:</b> <code>Layers</code> (state position of the 24 layers), <code>Actions</code> and <code>Scoring</code>. <code>Progress</code> holds ULB-wise entries made by HQ; the form adds to it on load.</p>
-  <p><b>Positions carry forward.</b> A ULB only reports what changed. Its last reported status for each layer stays until a newer entry arrives, and a resubmission replaces the earlier one.</p>
-</div></details>
 
 <div class="tabs" id="tabs" role="tablist"></div>
 <div id="weekbar"></div>
@@ -1030,7 +1010,7 @@ Portal deadline,12.12.2026,Used for the days-left count
 
 <script>
 "use strict";
-const CONFIG={SHEET_URL:"https://docs.google.com/spreadsheets/d/1rOsa4d6aUz8_bfz-2yrKPNkN5qKykVMdAxAvdk-DVCo/edit?usp=sharing",RESPONSE_TABS:["Form Responses 1","Form responses 1"],
+const CONFIG={SHEET_URL:"https://docs.google.com/spreadsheets/d/1bifMpHgcsHXBJm8UUTI1Uj2aH6adwjWyUOk0b36m6-4/edit",RESPONSE_TABS:["Form Responses 1","Form responses 1"],
   TABS:{ULBs:"ulb",Layers:"layer",Progress:"ulb",Actions:"item",Scoring:"item"}};
 let D={ulbs:[],layers:[],progress:[],actions:[],scoring:[],responses:[]},LIVE=false,TAB="Overview",WEEK="";
 let UF={q:"",district:"",cls:"",grade:"",sel:""};
@@ -1600,7 +1580,7 @@ function render(){
   renderWeekBar();
   const dl=daysLeft();
   document.getElementById("asof").textContent=WEEK||"\u2014";
-  document.getElementById("srcline").textContent=(LIVE?"connected sheet":"seeded data")+(dl!=null?" \u00B7 "+dl+" days to deadline":"");
+  document.getElementById("srcline").textContent=SRC+(dl!=null?" \u00B7 "+dl+" days to deadline":"");
   const names=["Overview","Layers","ULBs","Poor Performers"];
   if(names.indexOf(TAB)<0)TAB="Overview";
   document.getElementById("tabs").innerHTML=names.map(n=>'<button role="tab" data-tab="'+n+'" aria-selected="'+(n===TAB)+'">'+n+'</button>').join("");
@@ -1631,36 +1611,32 @@ function seed(){
   const p=id=>parseCSV(document.getElementById(id).textContent);
   D.ulbs=p("seed-ulbs");D.layers=p("seed-layers");D.progress=p("seed-progress");D.actions=p("seed-actions");D.scoring=p("seed-scoring");D.responses=[];
 }
-function boot(){
-  seed();
-  if(CONFIG.SHEET_URL){
-    const msg=document.getElementById("cmsg");
-    if(msg)msg.textContent="Loading the connected sheet\u2026";
-    render();                                   // show something at once, then replace it with live data
-    return connect(CONFIG.SHEET_URL,(err,loaded,missing)=>{
-      LIVE=true;mergeResponses();render();
-      if(msg)msg.textContent=(loaded&&loaded.length)
-        ?"Connected to the department sheet. Loaded: "+loaded.join(", ")+"."+((missing&&missing.length)?" Not found, seed kept: "+missing.join(", ")+".":"")
-        :"The connected sheet could not be read, so seeded data is shown. Check that the sheet is shared as Anyone with the link, Viewer.";
-    });
-  }
-  render();
+const CACHE_KEY="gatishakti_board_cache_v1";
+let SRC="";
+function saveCache(){
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify({at:Date.now(),D:{ulbs:D.ulbs,layers:D.layers,progress:D.progress,
+    actions:D.actions,scoring:D.scoring,responses:D.responses}}));}catch(e){}
 }
-document.getElementById("loadlink").onclick=function(){
-  const url=document.getElementById("linkbox").value.trim(),msg=document.getElementById("cmsg");
-  if(!url){msg.textContent="Paste the Google Sheet link first.";return;}
-  msg.textContent="Connecting\u2026";
-  seed();
-  connect(url,(err,loaded,missing)=>{
-    if(err||!loaded.length){msg.textContent=err||"Nothing loaded. Check tab names and sharing.";return;}
-    LIVE=true;mergeResponses();render();
-    msg.textContent="Connected. Loaded: "+loaded.join(", ")+"."+(missing.length?" Not found, seed kept: "+missing.join(", ")+".":"");
+function readCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");return c&&c.D&&c.D.progress?c:null;}catch(e){return null;}}
+const stamp=t=>new Date(t).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+function boot(){
+  /* 1. show the last data loaded from the sheet at once, so nothing disappears while Google replies */
+  const c=readCache();
+  if(c){Object.assign(D,c.D);LIVE=true;SRC="refreshing\u2026 (saved copy of "+stamp(c.at)+")";render();}
+  else document.getElementById("pages").innerHTML='<p class="empty" style="padding:40px 0;text-align:center">Loading the latest data from the sheet\u2026</p>';
+  /* 2. always pull the full sheet on every page load */
+  const fresh={ulbs:[],layers:[],progress:[],actions:[],scoring:[],responses:[]};
+  const keep=Object.assign({},D);Object.assign(D,fresh);
+  connect(CONFIG.SHEET_URL,(err,loaded)=>{
+    const ok=!err&&loaded&&loaded.indexOf("Progress")>=0&&loaded.indexOf("ULBs")>=0;
+    if(!ok){
+      if(c){Object.assign(D,c.D);LIVE=true;SRC="sheet not reachable \u2014 showing data saved on "+stamp(c.at);}
+      else{seed();LIVE=false;SRC="sheet not reachable \u2014 showing sample data";}
+      WEEK="";render();return;}
+    if(!D.scoring.length)D.scoring=(c&&c.D.scoring)||keep.scoring||[];
+    LIVE=true;WEEK="";mergeResponses();SRC="live from sheet \u00B7 updated "+stamp(Date.now());render();saveCache();
   });
-};
-document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{
-  const k=b.dataset.dl;
-  download(k.charAt(0).toUpperCase()+k.slice(1)+".csv",toCSV(D[k]));
-});
+}
 boot();
 </script>
 </body></html>
